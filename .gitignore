@@ -1,0 +1,12 @@
+/BRIEF.md
+/STATUS.md
+/LEARNING.md
+/.env
+/.env.*
+!.env.example
+/.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.DS_Store
