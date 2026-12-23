@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fund Intelligence AI · 8.0</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./screen.css">
+<link rel="stylesheet" href="./value.css">
+<script defer src="./value.js"></script>
+<script defer src="./close.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to task">Ir para a tarefa</a>
+<header>
+<div class="bar wrap">
+<div class="brand"><img src="./mark.svg" width="46" height="36" alt="">Fund Intelligence AI</div>
+<span class="tag" data-en="Simulation">Simulação</span>
+<nav aria-label="Menu">
+<button id="home" data-en="Home">Início</button>
+<button id="work" data-en="Close">Fechamento</button>
+<button id="costs" data-en="Business case">Viabilidade</button>
+</nav>
+<div class="langs"><button id="pt" lang="pt-BR" aria-label="Português">PT</button><button id="en" lang="en" aria-label="English">EN</button></div>
+</div>
+</header>
+<main class="wrap" tabindex="-1" id="main">
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="intro">
+<div class="hero">
+<div class="introcopy">
+<p class="eyebrow" data-en="Capital accounts · Aurora Fund">Conta de capital · Fundo Aurora</p>
+<h1><span data-en="One call, two payments">Uma chamada, duas parcelas</span><b>.</b></h1>
+<p class="lead" data-en="If processing stops after USD 30, can you recover the remaining USD 50 and prove the first payment was counted only once?">Se o lote parar após USD 30, você consegue recuperar os USD 50 restantes e provar que a primeira parcela entrou uma única vez?</p>
+<div id="starts" class="actions">
+<button id="start-bank" class="primary" data-en="Start institutional close">Iniciar caso institucional</button>
+<button id="start-office" class="outline" data-en="Try family office">Testar family office</button>
+</div>
+<button id="resume" class="primary" hidden data-en="Resume review">Retomar conferência</button>
+<button id="switch" hidden class="outline" data-en="Restart with another client">Reiniciar com outro cliente</button>
+<p class="note" id="home-note"></p>
+</div>
+<div class="illustration" aria-hidden="true">
+<img src="./fund-wave.svg" alt="">
+<div class="slip"><div class="spread"><strong>Aurora</strong><span>AU-C1</span></div>
+<div class="amount">USD 80</div>
+<div class="split"><div>30</div><div>50</div></div>
+<div class="spread"><span>AU-P1 · 19/03</span><span>AU-P2 · 07/04</span></div>
+<div class="tear"></div><div class="spread"><span data-en="Payments">Parcelas</span><strong>02</strong></div></div>
+</div>
+</div>
+<div class="guide">
+<h2 data-en="Who decides?">Quem decide?</h2>
+<p data-en="Operations restores the batch and inspects the spreadsheet. Treasury checks the receipts. You play the controller to sign off and choose whether the trial should continue.">Operações restaura o lote e investiga a planilha. A tesouraria confere os comprovantes. Você assume o papel de controller para fechar a conta e decidir se o ensaio continua.</p>
+<details><summary data-en="How to use this simulation">Como usar a simulação</summary><p data-en="Choose a client. Process the first payment, interrupt the import and restore the checkpoint. Send the second payment twice. Compare the two rows with the same receipt, then review the decision in Business case.">Escolha um cliente. Processe a primeira parcela, interrompa a importação e restaure o ponto salvo. Envie a segunda parcela duas vezes. Compare as linhas com o mesmo comprovante e avalie a decisão em Viabilidade.</p></details>
+</div>
+</section>
+<section id="desk" hidden>
+<div class="toolbar">
+<div><p class="eyebrow" id="customer"></p><h1 id="title"></h1></div>
+<div class="tools">
+<label><span data-en="Simulated role">Papel simulado</span>
+<select id="role" autocomplete="off"><option value="ops" data-en="Operations">Operações</option><option value="treasury" data-en="Treasury">Tesouraria</option><option value="controller">Controller</option></select></label>
+<button id="reset" class="outline" data-en="Restart">Reiniciar</button></div>
+</div>
+<p class="note" data-en="Each role has different actions. You play all three without signing in. Restart to change clients.">Cada papel tem ações próprias. Você representa os três sem autenticação. Reinicie para trocar de cliente.</p>
+<div id="case">
+<div class="workgrid">
+<div>
+<section class="sheet">
+<div class="spread"><h2 data-en="Payment register">Registro de parcelas</h2><span class="mono">AU-C1</span></div>
+<p id="call"></p>
+<div class="split progress" aria-hidden="true"><div id="one">30</div><div id="two">50</div></div>
+<div class="spread numbers"><strong id="paid"></strong><span id="due"></span></div>
+<div id="lines"></div>
+<details id="source"><summary data-en="Inspect the source sheet">Conferir planilha de origem</summary>
+<div id="sheet-data"></div></details>
+<div class="control"><h3 data-en="Closing balances by currency">Fechamento por moeda</h3>
+<div id="balances"></div></div>
+</section>
+<details id="audit"><summary data-en="Activity log">Histórico de ações</summary><ol id="events"></ol></details>
+</div>
+<div>
+<section class="panel" id="step">
+<p class="kicker" id="stage"></p>
+<h2 id="next"></h2>
+<p id="explain"></p>
+<div id="actions"></div>
+<p id="review"></p>
+</section>
+<details id="options" open><summary data-en="Test missing evidence">Testar falta de comprovante</summary>
+<label class="check"><input type="checkbox" id="missing" autocomplete="off"><span data-en="Withhold the USD 50 receipt">Omitir comprovante de USD 50</span></label>
+<p class="note" data-en="A missing receipt invalidates approvals, even when the projected return is positive.">Sem o comprovante, as aprovações perdem a validade, mesmo com retorno projetado positivo.</p></details>
+</div>
+</div>
+</div>
+<div id="business" hidden>
+<p class="lead" data-en="Adjust assumptions for the next 12 months. Human time and labor costs are hypothetical. The calculations run in this browser.">Altere as premissas para os próximos 12 meses. Tempo humano e custos são hipóteses. O cálculo acontece neste navegador.</p>
+<section id="economy" class="economy"></section>
+<div class="panel decision">
+<h2 data-en="Controller’s decision">Decisão do controller</h2>
+<p id="gate" role="status"></p>
+<div class="actions"><button id="expand" data-en="Expand simulation">Expandir simulação</button><button id="correct" data-en="Correct">Corrigir</button><button id="stop" data-en="Stop">Interromper</button></div>
+<p role="status" id="effect"></p>
+<button id="export" data-en="Download summary · JSON">Baixar resumo · JSON</button>
+<button class="quiet" id="back" data-en="Return to close">Voltar ao fechamento</button>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<p data-en="Fictional data only. Inputs stay in this tab until restart or reload. Downloads remain on your device.">Dados fictícios. As entradas ficam nesta aba até reiniciar ou recarregar. Downloads permanecem no dispositivo.</p>
+<p data-en="The browser simulates receipts, recovery and roles. OCR, local models and SQLite recovery tests require installation. No live transfers or real access controls.">O navegador simula comprovantes, recuperação e papéis. OCR, modelos locais e testes de restauração SQLite exigem instalação. Sem transferências ou controle de acesso real.</p>
+<div class="links">
+<a href="../" data-en="Previous demo · v6">Demonstração anterior · v6</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8-browser" data-en="Code">Código</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8-browser/BROWSER.md" data-en="Method and limits">Método e limites</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v7-pilot/PILOT.md" data-en="Local setup · v7">Instalação local · v7</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8-browser/SECURITY.md" data-en="Privacy">Privacidade</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8-browser/CREDITS.md" data-en="Credits">Créditos</a></div>
+<div class="spread"><strong>Maria Beatriz Paschoal</strong><span>Fund Intelligence AI · 8.0</span></div>
+</div><div class="stripe"></div></footer>
+</body></html>

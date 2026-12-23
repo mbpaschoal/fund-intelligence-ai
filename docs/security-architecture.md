@@ -1,3 +1,9 @@
+## [8.0 · Browser simulation / Simulação web](../BROWSER.md)
+
+Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+
+Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+
 # Architecture · Arquitetura · 6.0
 
 ## Public browser

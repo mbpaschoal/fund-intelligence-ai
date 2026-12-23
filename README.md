@@ -1,4 +1,12 @@
-# Fund Intelligence AI · 7.0
+# Fund Intelligence AI · 8.0
+
+[Open the simulation](https://mbpaschoal.github.io/fund-intelligence-ai/v8/) · [Case, architecture and tests](BROWSER.md) · [Video](docs/v8-demo.webm) · [Changes](CHANGELOG.md) · [Credits](CREDITS.md) · [Português](README.pt-BR.md)
+
+Can a fund controller approve two quarters after a partial payment and a duplicate receipt? Recover the batch, check the evidence and decide whether to expand. Two synthetic scenarios run in your browser. No account, real payments or measured savings.
+
+![Recovering a payment and inspecting the duplicate · v8](docs/v8-review.png)
+
+## 7.0 · CLI
 
 [Português](README.pt-BR.md) · [Try the lab](https://mbpaschoal.github.io/fund-intelligence-ai/) · [38-second video](docs/demo.webm) · [Case](CASE.md) · [Evaluation](evaluation/README.md) · [Security](SECURITY.md) · [Credits](CREDITS.md)
 

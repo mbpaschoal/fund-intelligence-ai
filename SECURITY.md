@@ -1,3 +1,9 @@
+## [8.0 · Browser simulation / Simulação web](BROWSER.md)
+
+Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+
+Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+
 # Security · Segurança · 6.0
 
 Synthetic examples only. Keep Streamlit on 127.0.0.1, use a single local operator and a trusted installation. The database persists unencrypted excerpts. Do not run this application on shared infrastructure. The static site accepts fictional text for local calculation. Never enter personal data, employer documents or credentials. Stop using a report if the source, quarter, currency or version is inconsistent. Report security issues privately through GitHub when available. Do not publish sensitive details.

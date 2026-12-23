@@ -1,3 +1,9 @@
+## [8.0 · Browser simulation / Simulação web](../BROWSER.md)
+
+Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+
+Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+
 # Reproduction · Verificação · 6.0
 
 Run the [Python setup and tests](../README.md) first. The ingestion tests require the local OS worker to start. In a restricted nested environment, the worker can refuse to start. Do not disable its controls. Linux is not validated.

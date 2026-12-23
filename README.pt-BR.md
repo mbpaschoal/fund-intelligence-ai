@@ -1,4 +1,12 @@
-# Fund Intelligence AI · 7.0
+# Fund Intelligence AI · 8.0
+
+[Abrir simulação](https://mbpaschoal.github.io/fund-intelligence-ai/v8/) · [Caso, arquitetura e testes](BROWSER.md) · [Vídeo](docs/v8-demo.webm) · [Alterações](CHANGELOG.md) · [Créditos](CREDITS.md) · [English](README.md)
+
+O controller pode aprovar dois trimestres após um pagamento parcial e um comprovante duplicado? Recupere o lote, confira a evidência e decida se vale expandir. Dois cenários sintéticos rodam no navegador, sem cadastro, pagamentos reais ou economia comprovada.
+
+![Recuperação da parcela e conferência da duplicata · v8](docs/v8-review.png)
+
+## 7.0 · CLI
 
 [English](README.md) · [Abrir laboratório](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Vídeo de 38 segundos](docs/demo.webm) · [Caso](CASE.md) · [Avaliação](evaluation/README.md) · [Segurança](SECURITY.md) · [Créditos](CREDITS.md)
 
