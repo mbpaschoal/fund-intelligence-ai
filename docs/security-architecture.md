@@ -15,3 +15,6 @@ A trilha original e o laboratório usam motores distintos. Confira [o cálculo e
 5. [Reports](../exports.py) contain one account. Strings remain text in Excel. PDF is a review copy for Latin-script examples. Use JSON for machine-readable values and full excerpts.
 
 Para reverter, restaure a interface e os arquivos de dados da mesma versão publicada. Pare o processo local, preserve o banco sintético separadamente e valide o novo ambiente com uma base vazia antes de reabrir. A v1 não lê o banco da v6.
+
+### 7 · Local rehearsal
+One scripted writer, two temporary SQLite books and a separate in-memory delivery journal. Actor names route fixtures to known roles. They are not access credentials. Only the controller can export after two distinct scripted reviews. A pending delivery prevents signing. Restores require a matching in-process snapshot and clear prior approvals. A sealed book requires manual escalation. The static demo has no access to these paths.

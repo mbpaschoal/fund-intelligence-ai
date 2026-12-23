@@ -1,0 +1,125 @@
+{
+  "bank": {
+    "action": "expand",
+    "gates": {
+      "quality": true,
+      "activation": true,
+      "repeat": true,
+      "recovery_rehearsed": true,
+      "economic_case": true
+    },
+    "approvers": [
+      "Operations lead",
+      "Independent reviewer",
+      "Budget owner"
+    ],
+    "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+    "retest": "Replay the matched lots, source checks and signed manual close before resuming.",
+    "technical_pass": true,
+    "pinned": true,
+    "field_check": true,
+    "manual_sheet": [
+      {
+        "statement": "AU-Q1",
+        "amount": "112.00",
+        "currency": "USD",
+        "ids": [
+          "AU-C1",
+          "AU-D1",
+          "AU-P1",
+          "AU-Q1"
+        ]
+      },
+      {
+        "statement": "AU-EUR-Q1",
+        "amount": "62.00",
+        "currency": "EUR",
+        "ids": [
+          "AU-EUR-Q1"
+        ]
+      },
+      {
+        "statement": "AU-Q2",
+        "amount": "151.00",
+        "currency": "USD",
+        "ids": [
+          "AU-D2",
+          "AU-P2",
+          "AU-Q2"
+        ]
+      }
+    ],
+    "scripted_manual_review": [
+      "operations",
+      "controller"
+    ],
+    "route": "synthetic_only",
+    "support": []
+  },
+  "office": {
+    "action": "stop",
+    "gates": {
+      "quality": true,
+      "activation": true,
+      "repeat": false,
+      "recovery_rehearsed": true,
+      "economic_case": false
+    },
+    "approvers": [
+      "Operations lead",
+      "Independent reviewer",
+      "Budget owner"
+    ],
+    "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+    "retest": "Replay the matched lots, source checks and signed manual close before resuming.",
+    "technical_pass": true,
+    "pinned": true,
+    "field_check": true,
+    "manual_sheet": [
+      {
+        "statement": "AU-Q1",
+        "amount": "112.00",
+        "currency": "USD",
+        "ids": [
+          "AU-C1",
+          "AU-D1",
+          "AU-P1",
+          "AU-Q1"
+        ]
+      },
+      {
+        "statement": "AU-EUR-Q1",
+        "amount": "22.00",
+        "currency": "EUR",
+        "ids": [
+          "AU-EUR-Q1"
+        ]
+      },
+      {
+        "statement": "AU-Q2",
+        "amount": "151.00",
+        "currency": "USD",
+        "ids": [
+          "AU-D2",
+          "AU-P2",
+          "AU-Q2"
+        ]
+      }
+    ],
+    "scripted_manual_review": [
+      "operations",
+      "controller"
+    ],
+    "route": "control_sheet",
+    "support": [
+      {
+        "id": "adoption_below_target",
+        "priority": 2,
+        "owner": "Operations lead",
+        "trigger": "Activation below the target in the rehearsal",
+        "action": "Repeat role training",
+        "acceptance": "Rehearsal reaches the activation and repeat-use targets"
+      }
+    ]
+  }
+}

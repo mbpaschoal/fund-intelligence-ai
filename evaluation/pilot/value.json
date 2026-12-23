@@ -1,0 +1,1585 @@
+{
+  "classification": "synthetic_simulation",
+  "version": "7-pilot",
+  "horizon_months": 12,
+  "currency": "BRL",
+  "actual_spend_brl": 0,
+  "conversion_hypothesis": "Positive released capacity can displace a fraction of planned paid overtime. Lost capacity incurs its full labor cost.",
+  "limits": "Times, prices, participation, quality outcomes and sign-offs are scripted. All values are scenario inputs or derived outputs. Each client remains a separate economic case.",
+  "option_scope": {
+    "build": "Internal assisted flow alongside the current close, with human review.",
+    "contract": "Imaginary licensed platform with the same review gate. Costs and efficiency are invented.",
+    "maintain": "Keep the current manual workflow and its baseline labor cost."
+  },
+  "operating_phases": [
+    {
+      "phase": "diagnose",
+      "owner": "Operations lead",
+      "depends_on": "None",
+      "exit": "Freeze source set, workload baseline, stop limits and owner assignment.",
+      "communication": "Review the baseline and fallback internally with the budget owner."
+    },
+    {
+      "phase": "shadow_close",
+      "owner": "Deployment engineer",
+      "depends_on": "diagnose",
+      "exit": "Run both workflows on equivalent lots. Require evidence and a human reviewer.",
+      "communication": "Show the close checklist and offer the role-specific dry run."
+    },
+    {
+      "phase": "adversity_rehearsal",
+      "owner": "Security reviewer",
+      "depends_on": "shadow_close",
+      "exit": "Suspend the affected flow, reconcile restored output and pass a manual close.",
+      "communication": "Rehearse internal handoff to operations and engineering without sending messages."
+    },
+    {
+      "phase": "decision",
+      "owner": "Operations lead and independent reviewer",
+      "depends_on": "adversity_rehearsal",
+      "exit": "Require operational, adoption and economic gates and budget-owner sign-off.",
+      "communication": "Record the reviewer judgment and budget decision in the simulation."
+    }
+  ],
+  "first_use": {
+    "analyst": {
+      "en": "Open the sample, check the source and send the exception for review.",
+      "pt-BR": "Abra o exemplo, confira a fonte e encaminhe a exceção para revisão."
+    },
+    "reviewer": {
+      "en": "Check amount, currency and settlement. Reject any item with missing evidence.",
+      "pt-BR": "Confira valor, moeda e liquidação. Rejeite itens sem evidência."
+    },
+    "operations_lead": {
+      "en": "Compare the exception queue and export with the approved close checklist.",
+      "pt-BR": "Compare a fila de exceções e a exportação com o checklist de fechamento aprovado."
+    }
+  },
+  "maintenance": {
+    "multiple_signals": {
+      "upgrade": "Pin candidate versions, review dependency licenses and notices, rehearse separately and keep the prior release ready for manual rollback.",
+      "dependencies": "Python 3.12 standard library. No new package or bundled assets.",
+      "support": "Operations lead handles intake and manual close; engineering handles replay; security handles evidence incidents.",
+      "prioritization": "Rank evidence loss before adoption and optional export. Reassess after each retest.",
+      "queue": [
+        {
+          "id": "source_missing",
+          "priority": 0,
+          "owner": "Security reviewer",
+          "trigger": "Missing evidence on a proposed close",
+          "action": "Suspend and review source linkage",
+          "acceptance": "All proposed close rows retain source evidence on replay"
+        },
+        {
+          "id": "adoption_below_target",
+          "priority": 2,
+          "owner": "Operations lead",
+          "trigger": "Activation below the target in the rehearsal",
+          "action": "Repeat role training",
+          "acceptance": "Rehearsal reaches the activation and repeat-use targets"
+        },
+        {
+          "id": "additional_export",
+          "priority": 3,
+          "owner": "Deployment engineer",
+          "trigger": "Optional additional format request",
+          "action": "Defer unless export work remains material",
+          "acceptance": "Existing source and review fields survive the candidate export"
+        }
+      ]
+    },
+    "evidence_restored": {
+      "upgrade": "Pin candidate versions, review dependency licenses and notices, rehearse separately and keep the prior release ready for manual rollback.",
+      "dependencies": "Python 3.12 standard library. No new package or bundled assets.",
+      "support": "Operations lead handles intake and manual close; engineering handles replay; security handles evidence incidents.",
+      "prioritization": "Rank evidence loss before adoption and optional export. Reassess after each retest.",
+      "queue": [
+        {
+          "id": "adoption_below_target",
+          "priority": 2,
+          "owner": "Operations lead",
+          "trigger": "Activation below the target in the rehearsal",
+          "action": "Repeat role training",
+          "acceptance": "Rehearsal reaches the activation and repeat-use targets"
+        },
+        {
+          "id": "additional_export",
+          "priority": 3,
+          "owner": "Deployment engineer",
+          "trigger": "Optional additional format request",
+          "action": "Defer unless export work remains material",
+          "acceptance": "Existing source and review fields survive the candidate export"
+        }
+      ]
+    }
+  },
+  "targets": {
+    "activation_rate": 0.75,
+    "repeat_rate_among_activated": 0.75,
+    "maximum_payback_months": 12,
+    "mandatory_review": true,
+    "quality_matches": 1.0
+  },
+  "profiles": {
+    "family_office": {
+      "profile": {
+        "buyer": "Managing partner",
+        "budget_owner": "Finance director",
+        "current_system": "Spreadsheet with source links",
+        "exceptions": [
+          "Duplicate notice",
+          "Missing statement page"
+        ],
+        "volume": 180,
+        "hourly_brl": 70,
+        "downside_limit_brl": 5000
+      },
+      "paired_lots": [
+        {
+          "id": "family_office-1",
+          "exception": "Duplicate notice",
+          "items_per_workflow": 1,
+          "expected": {
+            "disposition": "hold_for_review",
+            "source_linked": true
+          },
+          "order": [
+            "manual",
+            "assisted"
+          ],
+          "observations": {
+            "manual": {
+              "minutes": {
+                "handling": 24,
+                "review": 6,
+                "rework": 3
+              },
+              "total_minutes": 33,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            },
+            "assisted": {
+              "minutes": {
+                "handling": 9,
+                "review": 7,
+                "rework": 3
+              },
+              "total_minutes": 19,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            }
+          }
+        },
+        {
+          "id": "family_office-2",
+          "exception": "Missing statement page",
+          "items_per_workflow": 1,
+          "expected": {
+            "disposition": "hold_for_review",
+            "source_linked": true
+          },
+          "order": [
+            "assisted",
+            "manual"
+          ],
+          "observations": {
+            "assisted": {
+              "minutes": {
+                "handling": 11,
+                "review": 7,
+                "rework": 3
+              },
+              "total_minutes": 21,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            },
+            "manual": {
+              "minutes": {
+                "handling": 26,
+                "review": 6,
+                "rework": 5
+              },
+              "total_minutes": 37,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            }
+          }
+        }
+      ],
+      "adoption": {
+        "events": [
+          {
+            "actor": "user-1",
+            "role": "analyst",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          },
+          {
+            "actor": "user-2",
+            "role": "reviewer",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          },
+          {
+            "actor": "user-3",
+            "role": "operations_lead",
+            "status": "activated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": false
+          },
+          {
+            "actor": "user-4",
+            "role": "analyst",
+            "status": "declined",
+            "trained": false,
+            "declined": true,
+            "completed_first_close": false,
+            "completed_second_close": false
+          }
+        ],
+        "invited": 4,
+        "trained": 3,
+        "declined": 1,
+        "activated": 3,
+        "repeated": 2,
+        "activation_rate": 0.75,
+        "repeat_rate_among_activated": 0.6666666666666666,
+        "decline_reason": "Analyst prefers the established close worksheet.",
+        "response": {
+          "en": "Offer assisted practice. Preserve the manual close and record the reason.",
+          "pt-BR": "Ofereça prática assistida. Preserve o fechamento manual e registre o motivo."
+        },
+        "error_recovery": {
+          "en": "Use the keyboard to reopen the exception. If access fails, ask operations to take over manually.",
+          "pt-BR": "Use o teclado para reabrir a exceção. Se o acesso falhar, peça à operação para assumir manualmente."
+        }
+      },
+      "alternatives": {
+        "build": {
+          "conservative": {
+            "assumptions": {
+              "volume": 135,
+              "adoption": 0.45,
+              "net_minutes": 10,
+              "hourly_brl": 70,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 25
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 2000,
+                "integration": 1000,
+                "training": 1200
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 200,
+                "supervision": 200,
+                "support": 100,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 66150.0,
+            "hours_released": 121.5,
+            "capacity_brl": 8505.0,
+            "realizable_brl": 2976.75,
+            "monthly_net_recurring_brl": -301.9375,
+            "total_incremental_cost_brl": 10800,
+            "net_brl": -7823.25,
+            "roi": -0.724375,
+            "payback_months": null
+          },
+          "base": {
+            "assumptions": {
+              "volume": 180,
+              "adoption": 0.7,
+              "net_minutes": 15,
+              "hourly_brl": 70,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 20
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 2000,
+                "integration": 1000,
+                "training": 1200
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 200,
+                "supervision": 200,
+                "support": 100,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 88200.0,
+            "hours_released": 378.0,
+            "capacity_brl": 26460.0,
+            "realizable_brl": 13230.0,
+            "monthly_net_recurring_brl": 552.5,
+            "total_incremental_cost_brl": 10800,
+            "net_brl": 2430.0,
+            "roi": 0.225,
+            "payback_months": 7.60181
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 225,
+              "adoption": 0.9,
+              "net_minutes": 18,
+              "hourly_brl": 70,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 17
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 2000,
+                "integration": 1000,
+                "training": 1200
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 200,
+                "supervision": 200,
+                "support": 100,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 110250.0,
+            "hours_released": 729.0,
+            "capacity_brl": 51030.0,
+            "realizable_brl": 33169.5,
+            "monthly_net_recurring_brl": 2214.125,
+            "total_incremental_cost_brl": 10800,
+            "net_brl": 22369.5,
+            "roi": 2.07125,
+            "payback_months": 1.896912
+          }
+        },
+        "contract": {
+          "conservative": {
+            "assumptions": {
+              "volume": 135,
+              "adoption": 0.45,
+              "net_minutes": 11,
+              "hourly_brl": 70,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 24
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 700,
+                "integration": 1200,
+                "training": 600
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 50,
+                "supervision": 175,
+                "support": 50,
+                "license": 1250
+              }
+            },
+            "baseline_handling_cost_brl": 66150.0,
+            "hours_released": 133.65,
+            "capacity_brl": 9355.5,
+            "realizable_brl": 3274.425,
+            "monthly_net_recurring_brl": -1302.13125,
+            "total_incremental_cost_brl": 21400,
+            "net_brl": -18125.575,
+            "roi": -0.846989,
+            "payback_months": null
+          },
+          "base": {
+            "assumptions": {
+              "volume": 180,
+              "adoption": 0.7,
+              "net_minutes": 16,
+              "hourly_brl": 70,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 19
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 700,
+                "integration": 1200,
+                "training": 600
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 50,
+                "supervision": 175,
+                "support": 50,
+                "license": 1250
+              }
+            },
+            "baseline_handling_cost_brl": 88200.0,
+            "hours_released": 403.2,
+            "capacity_brl": 28224.0,
+            "realizable_brl": 14112.0,
+            "monthly_net_recurring_brl": -399.0,
+            "total_incremental_cost_brl": 21400,
+            "net_brl": -7288.0,
+            "roi": -0.340561,
+            "payback_months": null
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 225,
+              "adoption": 0.9,
+              "net_minutes": 19,
+              "hourly_brl": 70,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 16
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 700,
+                "integration": 1200,
+                "training": 600
+              },
+              "monthly_brl": {
+                "infrastructure": 50,
+                "maintenance": 50,
+                "supervision": 175,
+                "support": 50,
+                "license": 1250
+              }
+            },
+            "baseline_handling_cost_brl": 110250.0,
+            "hours_released": 769.5,
+            "capacity_brl": 53865.0,
+            "realizable_brl": 35012.25,
+            "monthly_net_recurring_brl": 1342.6875,
+            "total_incremental_cost_brl": 21400,
+            "net_brl": 13612.25,
+            "roi": 0.636086,
+            "payback_months": 1.861937
+          }
+        },
+        "maintain": {
+          "conservative": {
+            "assumptions": {
+              "volume": 135,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 70,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 35
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 66150.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          },
+          "base": {
+            "assumptions": {
+              "volume": 180,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 70,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 35
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 88200.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 225,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 70,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 35,
+              "assisted_minutes_per_item": 35
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 110250.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          }
+        }
+      },
+      "investment": {
+        "choice": "maintain",
+        "gates": {
+          "build": {
+            "nonnegative_base_net": true,
+            "payback_within_horizon": true,
+            "downside_within_budget": false
+          },
+          "contract": {
+            "nonnegative_base_net": false,
+            "payback_within_horizon": false,
+            "downside_within_budget": false
+          }
+        }
+      },
+      "extremes": {
+        "zero_adoption": {
+          "assumptions": {
+            "volume": 180,
+            "adoption": 0.0,
+            "net_minutes": 15,
+            "hourly_brl": 70,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 35,
+            "assisted_minutes_per_item": 20
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 2000,
+              "integration": 1000,
+              "training": 1200
+            },
+            "monthly_brl": {
+              "infrastructure": 50,
+              "maintenance": 200,
+              "supervision": 200,
+              "support": 100,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 88200.0,
+          "hours_released": 0.0,
+          "capacity_brl": 0.0,
+          "realizable_brl": 0.0,
+          "monthly_net_recurring_brl": -550.0,
+          "total_incremental_cost_brl": 10800,
+          "net_brl": -10800.0,
+          "roi": -1.0,
+          "payback_months": null
+        },
+        "high_cost": {
+          "assumptions": {
+            "volume": 180,
+            "adoption": 0.7,
+            "net_minutes": 15,
+            "hourly_brl": 70,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 35,
+            "assisted_minutes_per_item": 20
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 10000,
+              "integration": 5000,
+              "training": 6000
+            },
+            "monthly_brl": {
+              "infrastructure": 250,
+              "maintenance": 1000,
+              "supervision": 1000,
+              "support": 500,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 88200.0,
+          "hours_released": 378.0,
+          "capacity_brl": 26460.0,
+          "realizable_brl": 13230.0,
+          "monthly_net_recurring_brl": -1647.5,
+          "total_incremental_cost_brl": 54000,
+          "net_brl": -40770.0,
+          "roi": -0.755,
+          "payback_months": null
+        },
+        "negative_gain": {
+          "assumptions": {
+            "volume": 180,
+            "adoption": 0.7,
+            "net_minutes": -10,
+            "hourly_brl": 70,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 35,
+            "assisted_minutes_per_item": 45
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 2000,
+              "integration": 1000,
+              "training": 1200
+            },
+            "monthly_brl": {
+              "infrastructure": 50,
+              "maintenance": 200,
+              "supervision": 200,
+              "support": 100,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 88200.0,
+          "hours_released": -252.0,
+          "capacity_brl": -17640.0,
+          "realizable_brl": -17640.0,
+          "monthly_net_recurring_brl": -2020.0,
+          "total_incremental_cost_brl": 10800,
+          "net_brl": -28440.0,
+          "roi": -2.633333,
+          "payback_months": null
+        },
+        "zero_cost": {
+          "assumptions": {
+            "volume": 180,
+            "adoption": 0.7,
+            "net_minutes": 15,
+            "hourly_brl": 70,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 35,
+            "assisted_minutes_per_item": 20
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 0,
+              "integration": 0,
+              "training": 0
+            },
+            "monthly_brl": {
+              "infrastructure": 0,
+              "maintenance": 0,
+              "supervision": 0,
+              "support": 0,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 88200.0,
+          "hours_released": 378.0,
+          "capacity_brl": 26460.0,
+          "realizable_brl": 13230.0,
+          "monthly_net_recurring_brl": 1102.5,
+          "total_incremental_cost_brl": 0,
+          "net_brl": 13230.0,
+          "roi": null,
+          "payback_months": 0.0
+        },
+        "zero_conversion": {
+          "assumptions": {
+            "volume": 180,
+            "adoption": 0.7,
+            "net_minutes": 15,
+            "hourly_brl": 70,
+            "conversion": 0.0,
+            "manual_minutes_per_item": 35,
+            "assisted_minutes_per_item": 20
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 2000,
+              "integration": 1000,
+              "training": 1200
+            },
+            "monthly_brl": {
+              "infrastructure": 50,
+              "maintenance": 200,
+              "supervision": 200,
+              "support": 100,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 88200.0,
+          "hours_released": 378.0,
+          "capacity_brl": 26460.0,
+          "realizable_brl": 0.0,
+          "monthly_net_recurring_brl": -550.0,
+          "total_incremental_cost_brl": 10800,
+          "net_brl": -10800.0,
+          "roi": -1.0,
+          "payback_months": null
+        }
+      },
+      "decision": {
+        "action": "stop",
+        "gates": {
+          "quality": true,
+          "activation": true,
+          "repeat": false,
+          "recovery_rehearsed": true,
+          "economic_case": false
+        },
+        "approvers": [
+          "Operations lead",
+          "Independent reviewer",
+          "Budget owner"
+        ],
+        "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+        "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+      },
+      "counterexamples": {
+        "evidence_loss": {
+          "action": "stop",
+          "gates": {
+            "quality": false,
+            "activation": true,
+            "repeat": false,
+            "recovery_rehearsed": true,
+            "economic_case": false
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        },
+        "unrestored_batch": {
+          "action": "stop",
+          "gates": {
+            "quality": true,
+            "activation": true,
+            "repeat": false,
+            "recovery_rehearsed": false,
+            "economic_case": false
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        },
+        "delayed_support": {
+          "action": "stop",
+          "gates": {
+            "quality": true,
+            "activation": false,
+            "repeat": false,
+            "recovery_rehearsed": true,
+            "economic_case": false
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        }
+      }
+    },
+    "institutional": {
+      "profile": {
+        "buyer": "Head of investment operations",
+        "budget_owner": "CFO",
+        "current_system": "Simulated ERP close with manual exception queue",
+        "exceptions": [
+          "Partial settlement across periods",
+          "Currency mismatch"
+        ],
+        "volume": 900,
+        "hourly_brl": 95,
+        "downside_limit_brl": 35000
+      },
+      "paired_lots": [
+        {
+          "id": "institutional-1",
+          "exception": "Partial settlement across periods",
+          "items_per_workflow": 1,
+          "expected": {
+            "disposition": "hold_for_review",
+            "source_linked": true
+          },
+          "order": [
+            "manual",
+            "assisted"
+          ],
+          "observations": {
+            "manual": {
+              "minutes": {
+                "handling": 30,
+                "review": 9,
+                "rework": 5
+              },
+              "total_minutes": 44,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            },
+            "assisted": {
+              "minutes": {
+                "handling": 11,
+                "review": 9,
+                "rework": 4
+              },
+              "total_minutes": 24,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            }
+          }
+        },
+        {
+          "id": "institutional-2",
+          "exception": "Currency mismatch",
+          "items_per_workflow": 1,
+          "expected": {
+            "disposition": "hold_for_review",
+            "source_linked": true
+          },
+          "order": [
+            "assisted",
+            "manual"
+          ],
+          "observations": {
+            "assisted": {
+              "minutes": {
+                "handling": 15,
+                "review": 11,
+                "rework": 6
+              },
+              "total_minutes": 32,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            },
+            "manual": {
+              "minutes": {
+                "handling": 36,
+                "review": 9,
+                "rework": 7
+              },
+              "total_minutes": 52,
+              "result": {
+                "disposition": "hold_for_review",
+                "source_linked": true
+              }
+            }
+          }
+        }
+      ],
+      "adoption": {
+        "events": [
+          {
+            "actor": "user-1",
+            "role": "analyst",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          },
+          {
+            "actor": "user-2",
+            "role": "reviewer",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          },
+          {
+            "actor": "user-3",
+            "role": "operations_lead",
+            "status": "activated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": false
+          },
+          {
+            "actor": "user-4",
+            "role": "analyst",
+            "status": "declined",
+            "trained": false,
+            "declined": true,
+            "completed_first_close": false,
+            "completed_second_close": false
+          },
+          {
+            "actor": "user-5",
+            "role": "analyst",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          },
+          {
+            "actor": "user-6",
+            "role": "reviewer",
+            "status": "repeated",
+            "trained": true,
+            "declined": false,
+            "completed_first_close": true,
+            "completed_second_close": true
+          }
+        ],
+        "invited": 6,
+        "trained": 5,
+        "declined": 1,
+        "activated": 5,
+        "repeated": 4,
+        "activation_rate": 0.8333333333333334,
+        "repeat_rate_among_activated": 0.8,
+        "decline_reason": "Analyst prefers the established close worksheet.",
+        "response": {
+          "en": "Offer assisted practice. Preserve the manual close and record the reason.",
+          "pt-BR": "Ofereça prática assistida. Preserve o fechamento manual e registre o motivo."
+        },
+        "error_recovery": {
+          "en": "Use the keyboard to reopen the exception. If access fails, ask operations to take over manually.",
+          "pt-BR": "Use o teclado para reabrir a exceção. Se o acesso falhar, peça à operação para assumir manualmente."
+        }
+      },
+      "alternatives": {
+        "build": {
+          "conservative": {
+            "assumptions": {
+              "volume": 675,
+              "adoption": 0.45,
+              "net_minutes": 15,
+              "hourly_brl": 95,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 33
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 10000,
+                "integration": 5400,
+                "training": 2100
+              },
+              "monthly_brl": {
+                "infrastructure": 200,
+                "maintenance": 1100,
+                "supervision": 800,
+                "support": 500,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 615600.0,
+            "hours_released": 911.25,
+            "capacity_brl": 86568.75,
+            "realizable_brl": 30299.0625,
+            "monthly_net_recurring_brl": -75.078125,
+            "total_incremental_cost_brl": 48700,
+            "net_brl": -18400.9375,
+            "roi": -0.377843,
+            "payback_months": null
+          },
+          "base": {
+            "assumptions": {
+              "volume": 900,
+              "adoption": 0.7,
+              "net_minutes": 20,
+              "hourly_brl": 95,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 28
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 10000,
+                "integration": 5400,
+                "training": 2100
+              },
+              "monthly_brl": {
+                "infrastructure": 200,
+                "maintenance": 1100,
+                "supervision": 800,
+                "support": 500,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 820800.0,
+            "hours_released": 2520.0,
+            "capacity_brl": 239400.0,
+            "realizable_brl": 119700.0,
+            "monthly_net_recurring_brl": 7375.0,
+            "total_incremental_cost_brl": 48700,
+            "net_brl": 71000.0,
+            "roi": 1.457906,
+            "payback_months": 2.372881
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 1125,
+              "adoption": 0.9,
+              "net_minutes": 23,
+              "hourly_brl": 95,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 25
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 10000,
+                "integration": 5400,
+                "training": 2100
+              },
+              "monthly_brl": {
+                "infrastructure": 200,
+                "maintenance": 1100,
+                "supervision": 800,
+                "support": 500,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 1026000.0,
+            "hours_released": 4657.5,
+            "capacity_brl": 442462.5,
+            "realizable_brl": 287600.625,
+            "monthly_net_recurring_brl": 21366.71875,
+            "total_incremental_cost_brl": 48700,
+            "net_brl": 238900.625,
+            "roi": 4.905557,
+            "payback_months": 0.819031
+          }
+        },
+        "contract": {
+          "conservative": {
+            "assumptions": {
+              "volume": 675,
+              "adoption": 0.45,
+              "net_minutes": 16,
+              "hourly_brl": 95,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 32
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 3500,
+                "integration": 6500,
+                "training": 2000
+              },
+              "monthly_brl": {
+                "infrastructure": 100,
+                "maintenance": 350,
+                "supervision": 800,
+                "support": 200,
+                "license": 4500
+              }
+            },
+            "baseline_handling_cost_brl": 615600.0,
+            "hours_released": 972.0,
+            "capacity_brl": 92340.0,
+            "realizable_brl": 32319.0,
+            "monthly_net_recurring_brl": -3256.75,
+            "total_incremental_cost_brl": 83400,
+            "net_brl": -51081.0,
+            "roi": -0.612482,
+            "payback_months": null
+          },
+          "base": {
+            "assumptions": {
+              "volume": 900,
+              "adoption": 0.7,
+              "net_minutes": 21,
+              "hourly_brl": 95,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 27
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 3500,
+                "integration": 6500,
+                "training": 2000
+              },
+              "monthly_brl": {
+                "infrastructure": 100,
+                "maintenance": 350,
+                "supervision": 800,
+                "support": 200,
+                "license": 4500
+              }
+            },
+            "baseline_handling_cost_brl": 820800.0,
+            "hours_released": 2646.0,
+            "capacity_brl": 251370.0,
+            "realizable_brl": 125685.0,
+            "monthly_net_recurring_brl": 4523.75,
+            "total_incremental_cost_brl": 83400,
+            "net_brl": 42285.0,
+            "roi": 0.507014,
+            "payback_months": 2.652666
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 1125,
+              "adoption": 0.9,
+              "net_minutes": 24,
+              "hourly_brl": 95,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 24
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 3500,
+                "integration": 6500,
+                "training": 2000
+              },
+              "monthly_brl": {
+                "infrastructure": 100,
+                "maintenance": 350,
+                "supervision": 800,
+                "support": 200,
+                "license": 4500
+              }
+            },
+            "baseline_handling_cost_brl": 1026000.0,
+            "hours_released": 4860.0,
+            "capacity_brl": 461700.0,
+            "realizable_brl": 300105.0,
+            "monthly_net_recurring_brl": 19058.75,
+            "total_incremental_cost_brl": 83400,
+            "net_brl": 216705.0,
+            "roi": 2.598381,
+            "payback_months": 0.629632
+          }
+        },
+        "maintain": {
+          "conservative": {
+            "assumptions": {
+              "volume": 675,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 95,
+              "conversion": 0.35,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 48
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 615600.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          },
+          "base": {
+            "assumptions": {
+              "volume": 900,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 95,
+              "conversion": 0.5,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 48
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 820800.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          },
+          "optimistic": {
+            "assumptions": {
+              "volume": 1125,
+              "adoption": 0.0,
+              "net_minutes": 0,
+              "hourly_brl": 95,
+              "conversion": 0.65,
+              "manual_minutes_per_item": 48,
+              "assisted_minutes_per_item": 48
+            },
+            "costs": {
+              "once_brl": {
+                "implementation": 0,
+                "integration": 0,
+                "training": 0
+              },
+              "monthly_brl": {
+                "infrastructure": 0,
+                "maintenance": 0,
+                "supervision": 0,
+                "support": 0,
+                "license": 0
+              }
+            },
+            "baseline_handling_cost_brl": 1026000.0,
+            "hours_released": 0.0,
+            "capacity_brl": 0.0,
+            "realizable_brl": 0.0,
+            "monthly_net_recurring_brl": 0.0,
+            "total_incremental_cost_brl": 0,
+            "net_brl": 0.0,
+            "roi": null,
+            "payback_months": 0.0
+          }
+        }
+      },
+      "investment": {
+        "choice": "build",
+        "gates": {
+          "build": {
+            "nonnegative_base_net": true,
+            "payback_within_horizon": true,
+            "downside_within_budget": true
+          },
+          "contract": {
+            "nonnegative_base_net": true,
+            "payback_within_horizon": true,
+            "downside_within_budget": false
+          }
+        }
+      },
+      "extremes": {
+        "zero_adoption": {
+          "assumptions": {
+            "volume": 900,
+            "adoption": 0.0,
+            "net_minutes": 20,
+            "hourly_brl": 95,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 48,
+            "assisted_minutes_per_item": 28
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 10000,
+              "integration": 5400,
+              "training": 2100
+            },
+            "monthly_brl": {
+              "infrastructure": 200,
+              "maintenance": 1100,
+              "supervision": 800,
+              "support": 500,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 820800.0,
+          "hours_released": 0.0,
+          "capacity_brl": 0.0,
+          "realizable_brl": 0.0,
+          "monthly_net_recurring_brl": -2600.0,
+          "total_incremental_cost_brl": 48700,
+          "net_brl": -48700.0,
+          "roi": -1.0,
+          "payback_months": null
+        },
+        "high_cost": {
+          "assumptions": {
+            "volume": 900,
+            "adoption": 0.7,
+            "net_minutes": 20,
+            "hourly_brl": 95,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 48,
+            "assisted_minutes_per_item": 28
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 50000,
+              "integration": 27000,
+              "training": 10500
+            },
+            "monthly_brl": {
+              "infrastructure": 1000,
+              "maintenance": 5500,
+              "supervision": 4000,
+              "support": 2500,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 820800.0,
+          "hours_released": 2520.0,
+          "capacity_brl": 239400.0,
+          "realizable_brl": 119700.0,
+          "monthly_net_recurring_brl": -3025.0,
+          "total_incremental_cost_brl": 243500,
+          "net_brl": -123800.0,
+          "roi": -0.508419,
+          "payback_months": null
+        },
+        "negative_gain": {
+          "assumptions": {
+            "volume": 900,
+            "adoption": 0.7,
+            "net_minutes": -10,
+            "hourly_brl": 95,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 48,
+            "assisted_minutes_per_item": 58
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 10000,
+              "integration": 5400,
+              "training": 2100
+            },
+            "monthly_brl": {
+              "infrastructure": 200,
+              "maintenance": 1100,
+              "supervision": 800,
+              "support": 500,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 820800.0,
+          "hours_released": -1260.0,
+          "capacity_brl": -119700.0,
+          "realizable_brl": -119700.0,
+          "monthly_net_recurring_brl": -12575.0,
+          "total_incremental_cost_brl": 48700,
+          "net_brl": -168400.0,
+          "roi": -3.457906,
+          "payback_months": null
+        },
+        "zero_cost": {
+          "assumptions": {
+            "volume": 900,
+            "adoption": 0.7,
+            "net_minutes": 20,
+            "hourly_brl": 95,
+            "conversion": 0.5,
+            "manual_minutes_per_item": 48,
+            "assisted_minutes_per_item": 28
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 0,
+              "integration": 0,
+              "training": 0
+            },
+            "monthly_brl": {
+              "infrastructure": 0,
+              "maintenance": 0,
+              "supervision": 0,
+              "support": 0,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 820800.0,
+          "hours_released": 2520.0,
+          "capacity_brl": 239400.0,
+          "realizable_brl": 119700.0,
+          "monthly_net_recurring_brl": 9975.0,
+          "total_incremental_cost_brl": 0,
+          "net_brl": 119700.0,
+          "roi": null,
+          "payback_months": 0.0
+        },
+        "zero_conversion": {
+          "assumptions": {
+            "volume": 900,
+            "adoption": 0.7,
+            "net_minutes": 20,
+            "hourly_brl": 95,
+            "conversion": 0.0,
+            "manual_minutes_per_item": 48,
+            "assisted_minutes_per_item": 28
+          },
+          "costs": {
+            "once_brl": {
+              "implementation": 10000,
+              "integration": 5400,
+              "training": 2100
+            },
+            "monthly_brl": {
+              "infrastructure": 200,
+              "maintenance": 1100,
+              "supervision": 800,
+              "support": 500,
+              "license": 0
+            }
+          },
+          "baseline_handling_cost_brl": 820800.0,
+          "hours_released": 2520.0,
+          "capacity_brl": 239400.0,
+          "realizable_brl": 0.0,
+          "monthly_net_recurring_brl": -2600.0,
+          "total_incremental_cost_brl": 48700,
+          "net_brl": -48700.0,
+          "roi": -1.0,
+          "payback_months": null
+        }
+      },
+      "decision": {
+        "action": "expand",
+        "gates": {
+          "quality": true,
+          "activation": true,
+          "repeat": true,
+          "recovery_rehearsed": true,
+          "economic_case": true
+        },
+        "approvers": [
+          "Operations lead",
+          "Independent reviewer",
+          "Budget owner"
+        ],
+        "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+        "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+      },
+      "counterexamples": {
+        "evidence_loss": {
+          "action": "stop",
+          "gates": {
+            "quality": false,
+            "activation": true,
+            "repeat": true,
+            "recovery_rehearsed": true,
+            "economic_case": true
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        },
+        "unrestored_batch": {
+          "action": "stop",
+          "gates": {
+            "quality": true,
+            "activation": true,
+            "repeat": true,
+            "recovery_rehearsed": false,
+            "economic_case": true
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        },
+        "delayed_support": {
+          "action": "correct",
+          "gates": {
+            "quality": true,
+            "activation": false,
+            "repeat": true,
+            "recovery_rehearsed": true,
+            "economic_case": true
+          },
+          "approvers": [
+            "Operations lead",
+            "Independent reviewer",
+            "Budget owner"
+          ],
+          "fallback": "Freeze assisted output. Reopen the prior approved manual close checklist.",
+          "retest": "Replay the matched lots, source checks and signed manual close before resuming."
+        }
+      }
+    }
+  }
+}

@@ -9,3 +9,9 @@ Use somente dados fictícios. Mantenha o Streamlit no próprio computador e com 
 Recreate the local environment with the current pins. [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) remains relevant to the installed version. This workflow does not evaluate image expressions. The isolated reader blocks that module. Recheck before changing inputs or libraries.
 
 Recrie o ambiente com as versões fixadas. O aviso acima ainda inclui a versão instalada. Este fluxo dispensa expressões sobre imagens e o leitor isolado bloqueia o módulo. Reavalie antes de mudar entradas ou bibliotecas.
+
+## 7 · Offline exercise / Ensaio local
+
+Run [the rehearsal](PILOT.md) only with bundled synthetic examples. It simulates two roles in a single process. Never rely on it for authentication or separation between real operators. The mock sender must survive a receiver interruption. Retain only synthetic reports and stop on any missing evidence or unexpected transfer.
+
+Use apenas os exemplos incluídos. Não existe autenticação real. O emissor em memória precisa sobreviver à falha do receptor. Uma interrupção do computador inteiro está fora da cobertura. O roteiro usa diretórios temporários e não toca no banco persistente do laboratório anterior.

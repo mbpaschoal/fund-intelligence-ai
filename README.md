@@ -1,6 +1,10 @@
-# Fund Intelligence AI 6.0
+# Fund Intelligence AI · 7.0
 
 [Português](README.pt-BR.md) · [Try the lab](https://mbpaschoal.github.io/fund-intelligence-ai/) · [38-second video](docs/demo.webm) · [Case](CASE.md) · [Evaluation](evaluation/README.md) · [Security](SECURITY.md) · [Credits](CREDITS.md)
+
+This branch adds a local, synthetic recovery exercise. The [public browser walkthrough](https://mbpaschoal.github.io/fund-intelligence-ai/) remains at [v6](https://github.com/mbpaschoal/fund-intelligence-ai/tree/9e55da7648d914be7ecf08f1cdae213442e3ab01). After local setup below, run `python -B rehearsal.py --review bank --lang en` to review two quarters after an interrupted delivery. Press Enter to hold the export. [Runbook and measurements](PILOT.md) · [Simulated release decision](evaluation/pilot/qualification.json). No real accounts, authorization or transfers.
+
+## Preserved v6 workflow
 
 An investment operations analyst receives two distributions with different IDs but identical dates and amounts. Should both count? Edit the synthetic documents, reconstruct the balance and export the evidence for a reviewer.
 

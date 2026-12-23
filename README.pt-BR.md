@@ -1,6 +1,10 @@
-# Fund Intelligence AI 6.0
+# Fund Intelligence AI · 7.0
 
 [English](README.md) · [Abrir laboratório](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Vídeo de 38 segundos](docs/demo.webm) · [Caso](CASE.md) · [Avaliação](evaluation/README.md) · [Segurança](SECURITY.md) · [Créditos](CREDITS.md)
+
+Esta linha acrescenta um ensaio local de recuperação com dados fictícios. O [laboratório público](https://mbpaschoal.github.io/fund-intelligence-ai/) permanece na [v6](https://github.com/mbpaschoal/fund-intelligence-ai/tree/9e55da7648d914be7ecf08f1cdae213442e3ab01). Após preparar o ambiente abaixo, execute `python -B rehearsal.py --review bank --lang pt-BR` para revisar dois trimestres após uma interrupção. Enter retém a exportação. [Instruções e medições](PILOT.md) · [Decisão simulada](evaluation/pilot/qualification.json). Sem contas reais, autorização operacional ou transferências.
+
+## Fluxo preservado da v6
 
 Uma analista de operações recebe duas distribuições com IDs diferentes, mesma data e mesmo valor. As duas devem entrar na conta? Edite documentos fictícios, reconstrua o saldo e leve as evidências para revisão.
 
