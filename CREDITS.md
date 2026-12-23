@@ -2,7 +2,7 @@
 
 ## Original work · Trabalho próprio
 
-Fund Intelligence AI 1.0 · Maria Beatriz Paschoal, with implementation and testing assistance from OpenAI Codex. Onda 1.0 is the author's portfolio identity. The [six-band mark](web/assets/mark.svg), [steps](web/assets/fund-wave.svg) and [ribbon](web/assets/fund-ribbon.svg) are unchanged portfolio originals. System fonts are not bundled. The text fixtures, arithmetic, interface and recordings were created for this demonstration. No new license is granted here for the author's work.
+Fund Intelligence AI 6.0 · Maria Beatriz Paschoal, with implementation and testing assistance from OpenAI Codex. Onda 1.0 is the author's portfolio identity. The [six-band mark](web/assets/mark.svg), [steps](web/assets/fund-wave.svg) and [ribbon](web/assets/fund-ribbon.svg) are unchanged portfolio originals. System fonts are not bundled. The text fixtures, arithmetic, interface and recordings were created for this demonstration. No new license is granted here for the author's work.
 
 A identidade Onda pertence ao portfólio de Maria Beatriz Paschoal. O Codex auxiliou na implementação e nos testes. Os documentos são fictícios. Não há redistribuição de fontes, dados de terceiros ou pacotes no site estático. Este registro não altera a licença do trabalho próprio.
 
@@ -22,3 +22,20 @@ Unmodified tools, installed independently with their own notices. Ferramentas se
 - W3C, [WCAG 2.2](https://www.w3.org/TR/WCAG22/), keyboard operation, reflow and focus. OWASP, [CSV injection](https://owasp.org/www-community/attacks/CSV_Injection), motivation for a JSON-only download.
 
 Consulted for concepts only. Nenhum código, texto, layout, template ou ativo dessas referências foi incorporado.
+
+## 2.0–6.0 · Local processing / Processamento local
+
+The repository includes the unmodified [Portuguese OCR model and notice](models/README.md) from the Tesseract OCR project, tessdata_fast 4.1.0, [Apache-2.0](models/LICENSE.txt). It is excluded from Pages. O modelo está no repositório para uso local. Os programas a seguir são dependências externas instaladas sem modificações. Os respectivos avisos acompanham as distribuições dos fornecedores.
+
+|Software · release|Author / Autor|Declared terms · use|
+|---|---|---|
+|[pypdfium2 5.16.0](https://pypi.org/project/pypdfium2/5.16.0/)|pypdfium2-team|[Apache-2.0 or BSD-3-Clause and bundled PDFium notices](https://github.com/pypdfium2-team/pypdfium2/blob/5.16.0/README.md#licensing), rendering and text|
+|[tesserocr 2.13.0](https://pypi.org/project/tesserocr/2.13.0/)|Fayez Zouheiry|MIT, local binding. Tested wheel reports [Tesseract 5.5.4](https://github.com/tesseract-ocr/tesseract/blob/5.5.4/LICENSE) Apache-2.0 and Leptonica 1.87.0|
+|[openpyxl 3.1.5](https://pypi.org/project/openpyxl/3.1.5/) and [et-xmlfile 2.0.0](https://pypi.org/project/et-xmlfile/2.0.0/)|openpyxl and et_xmlfile contributors|MIT, typed Excel cells and reading|
+|[defusedxml 0.7.1](https://pypi.org/project/defusedxml/0.7.1/)|Christian Heimes|PSF license, XML preflight|
+|[ReportLab 5.1.0](https://pypi.org/project/reportlab/5.1.0/)|ReportLab team|BSD, PDF sample and report|
+|[Pillow 12.3.0](https://pypi.org/project/pillow/12.3.0/)|Pillow contributors|MIT-CMU, previews and raster input|
+
+The Python standard library supplies sqlite3. The underlying [SQLite](https://sqlite.org/copyright.html) is public domain. No separate database engine is shipped. macOS supplies its own process isolation utility. No external model weights are used for field labels or questions. OCR is the sole distributed third-party model. The [runtime inventory](DEPENDENCIES.md) records 41 pinned distributions. Keep upstream notices if redistributing separate environments.
+
+Conceptual sources only · Referências adicionais sem reprodução — [SQLite transactions](https://sqlite.org/lang_transaction.html), [Rajpurkar, Jia and Liang, ACL 2018](https://aclanthology.org/P18-2124/) on abstention, [scikit-learn guides](https://scikit-learn.org/stable/modules/naive_bayes.html) on classification and [Tesseract documentation](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) on OCR limitations. No external benchmark records or reference code were used.

@@ -1,0 +1,6 @@
+[
+  {"key":"fresh-en-horizontal","family":"tabela horizontal","lang":"en","text":"Capital statement\n| ID | Fund | Investor | Currency | Period | Date | Opening | Closing |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| QA-NEW-1 | Juniper | Outer Bank | USD | 2026-Q2 | 2026-06-30 | 78.55 | 79.63 |","expected":{"kind":"statement","id":"QA-NEW-1","fund":"Juniper","investor":"Outer Bank","currency":"USD","period":"2026-Q2","date":"2026-06-30","opening":"78.55","closing":"79.63"}},
+  {"key":"fresh-pt-distribution-vertical","family":"tabela vertical","lang":"pt","text":"Distribuição\nCampo | Valor\nID | QA-NEW-2\nFundo | Brisa\nInvestidor | Interior\nMoeda | BRL\nPeríodo | 2026-Q2\nData | 2026-04-29\nValor | 18.90","expected":{"kind":"distribution","id":"QA-NEW-2","fund":"Brisa","investor":"Interior","currency":"BRL","period":"2026-Q2","date":"2026-04-29","amount":"18.90"}},
+  {"key":"fresh-en-ambiguous","family":"dados parciais e conflito","lang":"en","text":"Kind: settlement\nCurrency: USD\nCurrency: EUR\nInvestor: Outer Bank","expected":{"kind":"settlement","investor":"Outer Bank"}},
+  {"key":"fresh-pt-negative","family":"fora do domínio","lang":"pt","text":"Inventário de periféricos\nCor | Quantidade\nCinza | quatro\nPreto | doze","expected":{}}
+]

@@ -1,0 +1,12 @@
+[
+  {"lang":"pt","question":"Qual é o saldo inicial?","topic":"opening","value":"100.17","ids":["QA-ST"]},
+  {"lang":"en","question":"What is the opening balance?","topic":"opening","value":"100.17","ids":["QA-ST"]},
+  {"lang":"pt","question":"Quanto foi efetivamente liquidado em aportes?","topic":"settled","value":"8.32","ids":["QA-SET"]},
+  {"lang":"en","question":"What was the amount of the paid distributions?","topic":"distribution","value":"4.10","ids":["QA-DI"]},
+  {"lang":"pt","question":"Qual é a divergência entre o saldo esperado e o extrato?","topic":"difference","value":"2.00","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"en","question":"Does the statement balance match the expected balance?","topic":"difference","value":"2.00","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"pt","question":"Qual foi a taxa de câmbio do Banco Central?","topic":"unsupported"},
+  {"lang":"en","question":"What is the fund's expected return next year?","topic":"unsupported"},
+  {"lang":"pt","question":"Quem deve assinar o termo jurídico?","topic":"unsupported"},
+  {"lang":"en","question":"What is the settlement date of the next capital call?","topic":"unsupported"}
+]

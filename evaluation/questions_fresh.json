@@ -1,0 +1,8 @@
+[
+  {"lang":"en","question":"Is there a break between the reported closing balance and the calculated one?","topic":"difference","value":"2.00","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"pt","question":"O saldo de fechamento bate com o que foi calculado?","topic":"difference","value":"2.00","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"en","question":"On what day will the upcoming contribution clear?","topic":"unsupported"},
+  {"lang":"pt","question":"Em que data ocorrerá a próxima distribuição?","topic":"unsupported"},
+  {"lang":"en","question":"What is the current-quarter expected closing balance?","topic":"expected","value":"104.39","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"pt","question":"Qual o valor das distribuições pagas?","topic":"distribution","value":"4.10","ids":["QA-DI"]}
+]

@@ -1,7 +1,17 @@
-# Architecture · Arquitetura
+# Architecture · Arquitetura · 6.0
 
-Local flow — checked-in UTF-8 fixtures → Python validation and Decimal → Streamlit iframe → selected JSON. Only repository assets supply executable markup. The wrapper escapes the HTML opening delimiter in serialized data. Keep the repository trusted. Changing the HTML or JavaScript changes executable code. File watching and usage telemetry are disabled in the project configuration.
+## Public browser
 
-Public flow — GitHub Pages serves versioned assets and precomputed JSON. The page accepts no uploads or user-entered HTML. Its content policy restricts scripts, styles, images and fetches to the site origin. Records use text nodes. The browser checks the report structure. Independent tests compare the complete snapshot with Python.
+The static bundle contains nine files. The interactive lab parses named fields in the browser and uses BigInt cents per fund, investor, currency and quarter. An edit invalidates the result. The original example walkthrough reads a separate, versioned JSON snapshot. No submitted text, note or selection is included in a URL or sent to an API. Text nodes and a same-origin content policy separate data from code. No third-party scripts or fonts.
 
-O aplicativo local lê apenas os três arquivos do projeto e não oferece API para anexos. A página pública lê um resultado pré-calculado. O operador deve conferir as fontes antes de agir. Para reverter uma versão, restaurar o conjunto anterior de arquivos públicos e repetir os testes, mantendo relatório e interface juntos.
+A trilha original e o laboratório usam motores distintos. Confira [o cálculo em JavaScript](../web/lab.js) e [o cálculo em Python](../ledger.py). A trilha v1 conserva seu próprio contrato de aviso liquidado. No laboratório, o pagamento referencia uma chamada por ID. Ambos os ambientes de v6 mantêm movimentos suspeitos no total observado e alertam a pessoa responsável.
+
+## Local processing
+
+1. Streamlit serves the trusted UI on loopback with CORS and XSRF protection. The iframe uses repository assets and the original fixed fixtures. Uploaded files go to the separate native workbench.
+2. [Ingestion](../ingestion.py) passes in-memory bytes to a bounded Python worker. On macOS, the worker runs with network and process forks denied, CPU and wall clock deadlines and sampled resident memory. It retains filesystem access. The Linux seccomp path is unverified. Missing isolation fails closed. Use only trusted synthetic samples.
+3. A reviewer checks page highlights or spreadsheet rows. The [assistant](../assistant_local.py) suggests fields from authored labels and only answers supported questions about the selected account. Source text is never executed. Financial arithmetic is deterministic.
+4. [SQLite](../repository.py) stores confirmed records and corrections. Parameterized mutations use a revision check and an immediate transaction with a history entry. A change reopens prior decisions. There is no multi-user authentication, tamper-proof journal or automated posting.
+5. [Reports](../exports.py) contain one account. Strings remain text in Excel. PDF is a review copy for Latin-script examples. Use JSON for machine-readable values and full excerpts.
+
+Para reverter, restaure a interface e os arquivos de dados da mesma versão publicada. Pare o processo local, preserve o banco sintético separadamente e valide o novo ambiente com uma base vazia antes de reabrir. A v1 não lê o banco da v6.

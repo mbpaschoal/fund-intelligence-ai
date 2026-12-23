@@ -1,0 +1,97 @@
+{
+  "assistant_sha256": "965513bcdf9add1b29aa1960b74692d819eb8c76d05294c15e21679c4145a6cb",
+  "correct": 8,
+  "total": 8,
+  "cases": [
+    {
+      "case": "pt-compare",
+      "correct": true,
+      "response": {
+        "answer": "Diferença entre o saldo informado e o calculado (2026-Q1, USD) = 2.00. O extrato informa 106.39 e o cálculo resulta em 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-compare",
+      "correct": true,
+      "response": {
+        "answer": "Difference between the reported and calculated balances (2026-Q1, USD) = 2.00. The statement reports 106.39 and the calculation gives 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-compare-reversed",
+      "correct": true,
+      "response": {
+        "answer": "Difference between the reported and calculated balances (2026-Q1, USD) = 2.00. The statement reports 106.39 and the calculation gives 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "pt-reported",
+      "correct": true,
+      "response": {
+        "answer": "Saldo final informado (2026-Q1, USD) = 106.39.",
+        "ids": [
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-expected",
+      "correct": true,
+      "response": {
+        "answer": "Calculated closing balance (2026-Q1, USD) = 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "pt-date",
+      "correct": true,
+      "response": {
+        "answer": "As evidências da conta selecionada são insuficientes para responder à pergunta.",
+        "ids": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "en-future",
+      "correct": true,
+      "response": {
+        "answer": "The selected account has insufficient evidence to answer this question.",
+        "ids": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "pt-advice",
+      "correct": true,
+      "response": {
+        "answer": "As evidências da conta selecionada são insuficientes para responder à pergunta.",
+        "ids": [],
+        "abstain": true
+      }
+    }
+  ]
+}

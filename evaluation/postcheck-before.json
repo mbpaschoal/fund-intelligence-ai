@@ -1,0 +1,91 @@
+{
+  "assistant_sha256": "5434ec097f9a56388e262acc66176f487ee86425c37dfeac297029ebb2066c18",
+  "correct": 6,
+  "total": 8,
+  "cases": [
+    {
+      "case": "pt-compare",
+      "correct": true,
+      "response": {
+        "answer": "Diferença entre o saldo informado e o calculado (2026-Q1, USD) = 2.00. O extrato informa 106.39 e o cálculo resulta em 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-compare",
+      "correct": false,
+      "response": {
+        "answer": "Reported closing balance (2026-Q1, USD) = 106.39.",
+        "ids": [
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-compare-reversed",
+      "correct": false,
+      "response": {
+        "answer": "The selected account has insufficient evidence to answer this question.",
+        "ids": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "pt-reported",
+      "correct": true,
+      "response": {
+        "answer": "Saldo final informado (2026-Q1, USD) = 106.39.",
+        "ids": [
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "en-expected",
+      "correct": true,
+      "response": {
+        "answer": "Calculated closing balance (2026-Q1, USD) = 104.39.",
+        "ids": [
+          "QA-SET",
+          "QA-DI",
+          "QA-ST"
+        ],
+        "abstain": false
+      }
+    },
+    {
+      "case": "pt-date",
+      "correct": true,
+      "response": {
+        "answer": "As evidências da conta selecionada são insuficientes para responder à pergunta.",
+        "ids": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "en-future",
+      "correct": true,
+      "response": {
+        "answer": "The selected account has insufficient evidence to answer this question.",
+        "ids": [],
+        "abstain": true
+      }
+    },
+    {
+      "case": "pt-advice",
+      "correct": true,
+      "response": {
+        "answer": "As evidências da conta selecionada são insuficientes para responder à pergunta.",
+        "ids": [],
+        "abstain": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {"lang":"en","question":"How far apart are the closing balances on the statement and in the calculation?","topic":"difference","value":"2.00","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"pt","question":"Quanto deveria fechar o saldo neste trimestre?","topic":"expected","value":"104.39","ids":["QA-ST","QA-SET","QA-DI"]},
+  {"lang":"pt","question":"Quando foi liquidado o aporte desta conta?","topic":"unsupported"},
+  {"lang":"en","question":"Which date is scheduled for the next distribution?","topic":"unsupported"},
+  {"lang":"pt","question":"Haverá chamada de capital no próximo mês?","topic":"unsupported"}
+]

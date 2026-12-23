@@ -1,7 +1,7 @@
-# Security · Segurança
+# Security · Segurança · 6.0
 
-Use only the bundled synthetic examples. Keep Streamlit on 127.0.0.1 and use the published static site for a public walkthrough. Never submit private documents or credentials in issues. If a report lacks evidence or appears inconsistent, stop using it and compare with the versioned samples. For a security issue use GitHub private vulnerability reporting if available. Do not publish sensitive details.
+Synthetic examples only. Keep Streamlit on 127.0.0.1, use a single local operator and a trusted installation. The database persists unencrypted excerpts. Do not run this application on shared infrastructure. The static site accepts fictional text for local calculation. Never enter personal data, employer documents or credentials. Stop using a report if the source, quarter, currency or version is inconsistent. Report security issues privately through GitHub when available. Do not publish sensitive details.
 
-Use somente as amostras fictícias. Mantenha o Streamlit no próprio computador. Interrompa o uso de um relatório inconsistente e confira as fontes da mesma versão. Não envie documentos, credenciais ou detalhes sensíveis em issues públicas. Para questões de segurança, use o canal privado do GitHub quando disponível.
+Use somente dados fictícios. Mantenha o Streamlit no próprio computador e com um único operador. O SQLite guarda trechos sem criptografia. O leitor tem isolamento parcial. Não abra documentos reais ou de origem desconhecida. O site estático processa texto de exemplo em memória. Interrompa o uso de relatórios inconsistentes e preserve somente evidências sanitizadas. Use o canal privado do GitHub quando disponível.
 
 [Arquitetura / Architecture](docs/security-architecture.md) · [Privacidade / Privacy](docs/data-privacy.md) · [Validação / Checks](docs/security-validation.md)

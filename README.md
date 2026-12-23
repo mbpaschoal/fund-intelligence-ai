@@ -1,25 +1,40 @@
-# Fund Intelligence AI
+# Fund Intelligence AI 6.0
 
-[Português](README.pt-BR.md) · [Try the demo](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Silent walkthrough](docs/demo.webm) · [Case and evidence](CASE.md) · [Credits](CREDITS.md)
+[Português](README.pt-BR.md) · [Try the lab](https://mbpaschoal.github.io/fund-intelligence-ai/) · [38-second video](docs/demo.webm) · [Case](CASE.md) · [Evaluation](evaluation/README.md) · [Security](SECURITY.md) · [Credits](CREDITS.md)
 
-An investment operations analyst needs to explain a USD 5 break before closing the quarter. Open the first Aurora example, compare the expected USD 110 with the reported USD 115, expand the statement and notices, then download the selected account as JSON. Reset the filters to explore another quarter or currency.
+An investment operations analyst receives two distributions with different IDs but identical dates and amounts. Should both count? Edit the synthetic documents, reconstruct the balance and export the evidence for a reviewer.
 
-![Fund Intelligence AI home in Portuguese](docs/home-1360.png)
+![Interactive review of a possible duplicate](docs/lab-1360.png)
 
-## Run locally
+## Try it in the browser
 
-Tested with Python 3.12 on macOS. From the repository root:
+1. Switch to EN, choose **Process documents**, then **Possible duplicate** and **Process and recalculate**. The BRL 4 difference matches one payment. The expected document HZ-D3 is also missing.
+2. Expand the source lines. Remove the HZ-D2 line as a simulation and recalculate. The balance closes but the missing document alert remains. Record a review note, download the selected JSON and reset.
+3. In the partial call example, compare Q1 and Q2 in USD. The notice is 80, payments are 30 and 50. EUR stays separate.
+
+The public lab processes structured synthetic text in memory, up to 200 records and 64,000 characters. The original overview still displays the v1 walkthrough. No document upload, model, database or remote calculation is needed on Pages.
+
+## Local workbench
+
+Tested on Apple Silicon, macOS and Python 3.12. From the repository root, use an isolated environment with compatible binary wheels.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest -v
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+python -B -m unittest discover -v
+python -B -m evaluation.measure
+python -B -m evaluation.postcheck
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-[Streamlit](app.py) runs [Python rules](engine.py) against three bundled [synthetic documents](samples/) and embeds the same [interface](web/) as the public site. GitHub Pages displays a precomputed snapshot. Regenerate it with `python engine.py` and serve with `python -m http.server 8773 --bind 127.0.0.1 --directory web`. For optional browser tests install Playwright 1.62.1 separately, install its Chromium browser and run `node browser.cjs http://127.0.0.1:8773/` or `node browser.cjs http://127.0.0.1:8501/ --streamlit`. See [runtime inventory](DEPENDENCIES.md).
+Turn on **Local workbench**, select EN and open **Import**. Read the Aurora kit or download and unzip it before uploading the PDF, PNG and XLSX together. Compare suggestions, confirm each of the four records, save and reconcile. Use **Queue** to inspect accounts, ask “What is the closing balance?” and export Excel, PDF or JSON. **Records** supports corrections and reversible exclusions. **Registry** adds fund and investor pairs. **History** shows the audit log and local timing, error and abstention counts.
 
-Only settled flows affect balances. Amounts use Decimal and two-place strings. The key is fund, quarter and currency. No combined FX total, file uploads, OCR, live AI, investment advice or automatic approval. Filters are temporary. Downloads remain on your device. Review the original evidence before deciding whether to investigate or close.
+Synthetic single-user use only. The database at `~/.fund-intelligence/synthetic.sqlite3` persists unencrypted, including excerpts. Restarting the UI does not clear it. Re-importing IDs is rejected. The parser requires OS isolation. Linux is unverified. See [limits and privacy](docs/data-privacy.md).
 
-[Security and privacy](SECURITY.md)
+## Architecture and evidence
+
+[Ingestion](ingestion.py) → [human review](workspace.py) → [SQLite](repository.py) → [Decimal ledger](ledger.py) → [exports](exports.py). The [local assistant](assistant_local.py) compares label classifiers and uses constrained questions with cited source IDs. The [browser engine](web/lab.js) uses integer cents. See [architecture](docs/security-architecture.md), [validation](docs/security-validation.md), [dependencies](DEPENDENCIES.md) and [mobile view](docs/lab-390.png).
+
+No investment advice, automatic corrections, currency conversion or production claims. The commitment example excludes recycling. OCR can misread scans. Synthetic benchmarks do not predict field performance.

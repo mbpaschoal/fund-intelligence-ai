@@ -1,25 +1,42 @@
-# Fund Intelligence AI
+# Fund Intelligence AI 6.0
 
-[English](README.md) · [Abrir demonstração](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Vídeo sem áudio](docs/demo.webm) · [Estudo e evidências](CASE.md) · [Créditos](CREDITS.md)
+[English](README.md) · [Abrir laboratório](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Vídeo de 38 segundos](docs/demo.webm) · [Caso](CASE.md) · [Avaliação](evaluation/README.md) · [Segurança](SECURITY.md) · [Créditos](CREDITS.md)
 
-Uma analista de operações precisa explicar uma diferença de USD 5 antes de fechar o trimestre. Abra o primeiro exemplo do Aurora, compare os USD 110 esperados com os USD 115 informados, abra o extrato e os avisos e baixe o recorte em JSON. Reinicie os filtros para conferir outro trimestre ou moeda.
+Uma analista de operações recebe duas distribuições com IDs diferentes, mesma data e mesmo valor. As duas devem entrar na conta? Edite documentos fictícios, reconstrua o saldo e leve as evidências para revisão.
 
-![Conciliação e fontes de Aurora](docs/review-1360.png)
+![Investigação da duplicata](docs/lab-1360.png)
 
-## Execução local
+## Experimente no navegador
 
-Ambiente testado com Python 3.12 no macOS. Na raiz do repositório, execute
+1. Abra **Processar documentos**, escolha **Possível duplicata** e clique em **Processar e recalcular**. A diferença de BRL 4 coincide com uma distribuição. Falta também o documento HZ-D3.
+2. Abra as linhas de origem. Para simular uma correção, remova a linha HZ-D2 e recalcule. O saldo fecha e o aviso de documento ausente continua. Escreva uma nota, baixe o JSON do recorte e reinicie.
+3. Em **Chamada parcial**, compare os trimestres em USD. A chamada é de 80 e os pagamentos são de 30 e 50. A conta em EUR fica separada.
+
+O laboratório público processa texto sintético estruturado na memória do navegador, até 200 registros e 64 mil caracteres. A Visão geral mantém o percurso original da v1. O Pages não recebe anexos nem executa modelos ou banco de dados.
+
+## Laboratório local
+
+Ambiente testado no macOS com Apple Silicon e Python 3.12. Na raiz do repositório, use um ambiente isolado com pacotes binários compatíveis.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m unittest -v
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m pip check
+python -B -m unittest discover -v
+python -B -m evaluation.measure
+python -B -m evaluation.postcheck
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-O [Streamlit](app.py) executa o [motor Python](engine.py) sobre três [documentos sintéticos](samples/) e incorpora a mesma [interface](web/) do site. O GitHub Pages usa resultados pré-calculados. Para regenerá-los, rode `python engine.py` e sirva com `python -m http.server 8773 --bind 127.0.0.1 --directory web`. Para repetir o teste opcional de navegador, instale separadamente Playwright 1.62.1 e o Chromium correspondente. Execute `node browser.cjs http://127.0.0.1:8773/` ou `node browser.cjs http://127.0.0.1:8501/ --streamlit`. Consulte o [inventário](DEPENDENCIES.md).
+Ative **Laboratório local** e abra **Importar**. Leia o kit Aurora ou baixe e descompacte o arquivo para enviar juntos o PDF, o PNG e a planilha. Compare sugestões, confirme os quatro registros e clique em **Gravar e conciliar**. Na **Fila**, selecione a conta, pergunte “Qual é o saldo final?” e exporte Excel, PDF ou JSON. **Registros** permite corrigir ou retirar um lançamento do cálculo e restaurá-lo. **Cadastro** registra fundos e investidores. **Histórico** mostra decisões, tempos, erros e abstenções.
 
-Só entram movimentos liquidados. A chave separa fundo, trimestre e moeda. Decimal preserva os centavos e o JSON mantém duas casas. Não há conversão cambial, upload, OCR, modelo de IA ao vivo, recomendação de investimento ou aprovação automática. Os filtros são temporários. O arquivo baixado fica no dispositivo. A pessoa responsável confere as fontes e decide como tratar a diferença.
+![Revisão local de uma página](docs/local.png)
 
-[Segurança e privacidade](SECURITY.md)
+Uso individual com dados fictícios. O banco `~/.fund-intelligence/synthetic.sqlite3` preserva os trechos em texto claro. Reiniciar a interface mantém os registros. IDs repetidos bloqueiam o lote. O leitor exige isolamento pelo sistema operacional. Linux não foi validado. Consulte [limites e privacidade](docs/data-privacy.md).
+
+## Arquitetura e evidências
+
+[Leitor](ingestion.py) → [revisão humana](workspace.py) → [SQLite](repository.py) → [conciliação com Decimal](ledger.py) → [relatórios](exports.py). O [assistente](assistant_local.py) compara classificadores de rótulos e responde a perguntas delimitadas com IDs de origem. O [motor do navegador](web/lab.js) usa centavos inteiros. Veja [arquitetura](docs/security-architecture.md), [validação](docs/security-validation.md), [dependências](DEPENDENCIES.md) e [celular](docs/lab-390.png).
+
+Sem recomendação de investimento, correção automática ou conversão cambial. A simulação de compromisso não contempla reciclagem de capital. OCR pode errar. Os resultados sintéticos não estimam desempenho em produção.
