@@ -1,0 +1,6 @@
+=== Page 1 ===
+id=CA-AUR-Q1-USD | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-01-12 | settlement_date=2026-01-19 | status=settled | amount=30.00
+id=CA-AUR-Q1-PENDING | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-03-28 | settlement_date=- | status=pending | amount=45.00
+=== Page 2 ===
+id=CA-AUR-Q2-USD | fund=Aurora | period=2026-Q2 | currency=USD | notice_date=2026-03-30 | settlement_date=2026-04-08 | status=settled | amount=25.00
+id=CA-AUR-Q2-EUR | fund=Aurora | period=2026-Q2 | currency=EUR | notice_date=2026-04-10 | settlement_date=2026-04-17 | status=settled | amount=10.00

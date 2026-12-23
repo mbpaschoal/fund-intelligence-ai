@@ -1,0 +1,5 @@
+=== Page 1 ===
+id=DI-AUR-Q1-USD | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-02-04 | settlement_date=2026-02-09 | status=settled | amount=20.00
+=== Page 2 ===
+id=DI-AUR-Q2-USD | fund=Aurora | period=2026-Q2 | currency=USD | notice_date=2026-05-04 | settlement_date=2026-05-11 | status=settled | amount=5.00
+id=DI-VER-Q2-USD | fund=Veredas | period=2026-Q2 | currency=USD | notice_date=2026-06-02 | settlement_date=2026-06-12 | status=settled | amount=100.00

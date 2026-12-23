@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "synthetic": true,
+  "rows": [
+    {
+      "fund": "Aurora",
+      "period": "2026-Q1",
+      "currency": "USD",
+      "opening": "100.00",
+      "calls": "30.00",
+      "distributions": "20.00",
+      "adjustments": "0.00",
+      "closing": "115.00",
+      "expected": "110.00",
+      "difference": "5.00",
+      "status": "review",
+      "sources": [
+        {
+          "id": "ST-AUR-Q1-USD",
+          "page": 1,
+          "date": "2026-03-31",
+          "kind": "statement",
+          "text": "id=ST-AUR-Q1-USD | fund=Aurora | period=2026-Q1 | currency=USD | date=2026-03-31 | opening=100.00 | adjustments=0.00 | closing=115.00"
+        },
+        {
+          "id": "CA-AUR-Q1-USD",
+          "page": 1,
+          "date": "2026-01-19",
+          "kind": "call",
+          "text": "id=CA-AUR-Q1-USD | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-01-12 | settlement_date=2026-01-19 | status=settled | amount=30.00"
+        },
+        {
+          "id": "CA-AUR-Q1-PENDING",
+          "page": 1,
+          "date": "2026-03-28",
+          "kind": "call",
+          "text": "id=CA-AUR-Q1-PENDING | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-03-28 | settlement_date=- | status=pending | amount=45.00"
+        },
+        {
+          "id": "DI-AUR-Q1-USD",
+          "page": 1,
+          "date": "2026-02-09",
+          "kind": "distribution",
+          "text": "id=DI-AUR-Q1-USD | fund=Aurora | period=2026-Q1 | currency=USD | notice_date=2026-02-04 | settlement_date=2026-02-09 | status=settled | amount=20.00"
+        }
+      ]
+    },
+    {
+      "fund": "Aurora",
+      "period": "2026-Q2",
+      "currency": "USD",
+      "opening": "115.00",
+      "calls": "25.00",
+      "distributions": "5.00",
+      "adjustments": "-3.00",
+      "closing": "132.00",
+      "expected": "132.00",
+      "difference": "0.00",
+      "status": "match",
+      "sources": [
+        {
+          "id": "ST-AUR-Q2-USD",
+          "page": 2,
+          "date": "2026-06-30",
+          "kind": "statement",
+          "text": "id=ST-AUR-Q2-USD | fund=Aurora | period=2026-Q2 | currency=USD | date=2026-06-30 | opening=115.00 | adjustments=-3.00 | closing=132.00"
+        },
+        {
+          "id": "CA-AUR-Q2-USD",
+          "page": 2,
+          "date": "2026-04-08",
+          "kind": "call",
+          "text": "id=CA-AUR-Q2-USD | fund=Aurora | period=2026-Q2 | currency=USD | notice_date=2026-03-30 | settlement_date=2026-04-08 | status=settled | amount=25.00"
+        },
+        {
+          "id": "DI-AUR-Q2-USD",
+          "page": 2,
+          "date": "2026-05-11",
+          "kind": "distribution",
+          "text": "id=DI-AUR-Q2-USD | fund=Aurora | period=2026-Q2 | currency=USD | notice_date=2026-05-04 | settlement_date=2026-05-11 | status=settled | amount=5.00"
+        }
+      ]
+    },
+    {
+      "fund": "Aurora",
+      "period": "2026-Q2",
+      "currency": "EUR",
+      "opening": "90.00",
+      "calls": "10.00",
+      "distributions": "0.00",
+      "adjustments": "1.25",
+      "closing": "101.25",
+      "expected": "101.25",
+      "difference": "0.00",
+      "status": "match",
+      "sources": [
+        {
+          "id": "ST-AUR-Q2-EUR",
+          "page": 2,
+          "date": "2026-06-30",
+          "kind": "statement",
+          "text": "id=ST-AUR-Q2-EUR | fund=Aurora | period=2026-Q2 | currency=EUR | date=2026-06-30 | opening=90.00 | adjustments=1.25 | closing=101.25"
+        },
+        {
+          "id": "CA-AUR-Q2-EUR",
+          "page": 2,
+          "date": "2026-04-17",
+          "kind": "call",
+          "text": "id=CA-AUR-Q2-EUR | fund=Aurora | period=2026-Q2 | currency=EUR | notice_date=2026-04-10 | settlement_date=2026-04-17 | status=settled | amount=10.00"
+        }
+      ]
+    },
+    {
+      "fund": "Veredas",
+      "period": "2026-Q2",
+      "currency": "USD",
+      "opening": "1000.00",
+      "calls": "0.00",
+      "distributions": "100.00",
+      "adjustments": "0.00",
+      "closing": "900.00",
+      "expected": "900.00",
+      "difference": "0.00",
+      "status": "match",
+      "sources": [
+        {
+          "id": "ST-VER-Q2-USD",
+          "page": 3,
+          "date": "2026-06-30",
+          "kind": "statement",
+          "text": "id=ST-VER-Q2-USD | fund=Veredas | period=2026-Q2 | currency=USD | date=2026-06-30 | opening=1000.00 | adjustments=0.00 | closing=900.00"
+        },
+        {
+          "id": "DI-VER-Q2-USD",
+          "page": 2,
+          "date": "2026-06-12",
+          "kind": "distribution",
+          "text": "id=DI-VER-Q2-USD | fund=Veredas | period=2026-Q2 | currency=USD | notice_date=2026-06-02 | settlement_date=2026-06-12 | status=settled | amount=100.00"
+        }
+      ]
+    }
+  ]
+}

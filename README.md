@@ -1,17 +1,25 @@
 # Fund Intelligence AI
 
-[Português](README.pt-BR.md)
+[Português](README.pt-BR.md) · [Try the demo](https://mbpaschoal.github.io/fund-intelligence-ai/) · [Silent walkthrough](docs/demo.webm) · [Case and evidence](CASE.md) · [Credits](CREDITS.md)
 
-Reconcile capital statements, contributions and distributions by fund, period and currency.
+An investment operations analyst needs to explain a USD 5 break before closing the quarter. Open the first Aurora example, compare the expected USD 110 with the reported USD 115, expand the statement and notices, then download the selected account as JSON. Reset the filters to explore another quarter or currency.
 
-**Design stage.** This repository contains the project specification. Implementation is planned.
+![Fund Intelligence AI home in Portuguese](docs/home-1360.png)
 
-## Proposed acceptance scenario
+## Run locally
 
-A fund opens with USD 100, receives USD 30 and distributes USD 20. Expect USD 110 before adjustments. A closing balance of USD 115 must produce a USD 5 discrepancy. Keep EUR flows separate.
+Tested with Python 3.12 on macOS. From the repository root:
 
-## Planned browser demo
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-Streamlit · Reconcile fund movements, drill into a discrepancy and download a reconciliation report.
+[Streamlit](app.py) runs [Python rules](engine.py) against three bundled [synthetic documents](samples/) and embeds the same [interface](web/) as the public site. GitHub Pages displays a precomputed snapshot. Regenerate it with `python engine.py` and serve with `python -m http.server 8773 --bind 127.0.0.1 --directory web`. For optional browser tests install Playwright 1.62.1 separately, install its Chromium browser and run `node browser.cjs http://127.0.0.1:8773/` or `node browser.cjs http://127.0.0.1:8501/ --streamlit`. See [runtime inventory](DEPENDENCIES.md).
 
-Target a free, resettable walkthrough under three minutes with synthetic examples, an accessible mobile layout, reproducible tests, a short video and a public demo link.
+Only settled flows affect balances. Amounts use Decimal and two-place strings. The key is fund, quarter and currency. No combined FX total, file uploads, OCR, live AI, investment advice or automatic approval. Filters are temporary. Downloads remain on your device. Review the original evidence before deciding whether to investigate or close.
+
+[Security and privacy](SECURITY.md)
