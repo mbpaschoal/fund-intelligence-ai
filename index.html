@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conciliação de movimentos de fundos com exemplos sintéticos e trilha até a fonte.">
+  <title>Fund Intelligence AI</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Ir para o conteúdo</a>
+  <header class="header wrap">
+    <button type="button" class="brand" data-view="home">
+      <img src="./assets/mark.svg" alt="" width="48" height="36">
+      <span>Fund Intelligence AI</span>
+    </button>
+    <nav class="nav" aria-label="Navegação principal" data-a="navigation">
+      <button type="button" data-view="home" aria-current="page" data-t="home">Início</button>
+      <button type="button" data-view="work" data-t="overview">Visão geral</button>
+      <button type="button" id="language" lang="en" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+  <noscript><p class="wrap">Ative o JavaScript para consultar a demonstração. Enable JavaScript to use the demo.</p></noscript>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content wrap">
+          <div class="hero-copy">
+            <p class="caption" data-t="audience">Operações de investimento</p>
+            <h1 id="hero-title" tabindex="-1"><span data-t="hero">O saldo do fundo fecha</span><span class="accent" data-t="question">?</span></h1>
+            <p class="intro" data-t="intro">Confira se o saldo final de um fundo bate com o saldo inicial, os aportes, as distribuições e os ajustes. Quando houver diferença, investigue os documentos antes de fechar o período.</p>
+            <div class="actions">
+              <button class="pill primary" type="button" data-view="work"><span data-t="openDesk">Abrir conciliação</span><span aria-hidden="true">↗</span></button>
+              <a class="pill secondary" href="#examples"><span data-t="seeCases">Ver exemplos</span><span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <img src="./assets/fund-wave.svg" alt="" width="860" height="560">
+            <div class="statement">
+              <p class="statement-caption" data-t="sampleStatement">Extrato sintético</p>
+              <p class="statement-name">Aurora · USD</p>
+              <p class="statement-period">2026-Q1</p>
+              <dl>
+                <div><dt data-t="expected">Saldo esperado</dt><dd data-t="sampleExpected">110,00</dd></div>
+                <div><dt data-t="closing">Saldo do extrato</dt><dd data-t="sampleClosing">115,00</dd></div>
+                <div><dt data-t="difference">Diferença</dt><dd><span data-t="sampleDifference">+5,00</span></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap learn" aria-labelledby="examples">
+        <div class="section-intro">
+          <h2 id="examples" tabindex="-1" data-t="examples">Experimente com um fundo fictício</h2>
+          <p data-t="examplesIntro">Cada exemplo abre um recorte por fundo, período e moeda. Os valores são sintéticos.</p>
+        </div>
+        <div class="cases">
+          <button type="button" data-example="review" class="case">
+            <span class="case-meta">Aurora · 2026-Q1 · USD</span>
+            <strong data-t="caseReview">Investigar uma diferença</strong>
+            <span class="case-copy" data-t="caseReviewText">Veja de onde vêm o saldo esperado e os USD 5,00 a revisar.</span>
+            <span class="case-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-example="match" class="case">
+            <span class="case-meta">Aurora · 2026-Q2 · USD</span>
+            <strong data-t="caseMatch">Conferir um saldo conciliado</strong>
+            <span class="case-copy" data-t="caseMatchText">Confira o ajuste negativo e o saldo de USD 132,00.</span>
+            <span class="case-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="workflow">
+          <div><h3 data-t="stepOne">Escolha o recorte</h3><p data-t="stepOneText">Separe fundo, período e moeda antes de conferir os movimentos.</p></div>
+          <div><h3 data-t="stepTwo">Abra as fontes</h3><p data-t="stepTwoText">Compare os saldos e consulte a página e o trecho de onde veio cada valor.</p></div>
+          <div><h3 data-t="stepThree">Decida o próximo passo</h3><p data-t="stepThreeText">Confirme a origem ou encaminhe a diferença para revisão. Baixe o registro da conciliação.</p></div>
+        </div>
+        <details class="about">
+          <summary data-t="about">Método, privacidade e execução local</summary>
+          <p id="mode"></p>
+          <p data-t="privacy">A demonstração usa dados sintéticos. Os filtros ficam na sessão aberta e a exportação gera um arquivo no seu dispositivo.</p>
+          <p data-t="limits">Os movimentos entram no cálculo pela data de liquidação, no mesmo fundo, período e moeda. A amostra usa campos estruturados. A pessoa responsável confere o documento e decide como tratar a diferença.</p>
+          <div class="links">
+            <a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/main/CASE.md" target="_blank" rel="noopener noreferrer" data-t="method">Caso, testes e limites</a>
+            <a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer" data-t="credits">Créditos</a>
+            <a href="https://github.com/mbpaschoal/fund-intelligence-ai" target="_blank" rel="noopener noreferrer" data-t="code">Código e instalação</a>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="wrap work" id="work" hidden>
+      <section class="work-header" aria-labelledby="work-title">
+        <div>
+          <p class="caption" id="work-mode"></p>
+          <h1 id="work-title" tabindex="-1"><span data-t="work">Conciliação</span><span class="accent">.</span></h1>
+          <p data-t="workIntro">Compare saldos por fundo, período e moeda.</p>
+        </div>
+        <img src="./assets/fund-ribbon.svg" alt="" width="520" height="150">
+      </section>
+
+      <section id="report" aria-label="Relatório de conciliação" data-a="report">
+        <p id="notice" class="notice" role="status"></p>
+        <button id="retry" class="pill secondary" type="button" hidden data-t="retry">Tentar novamente</button>
+        <div id="report-content" hidden>
+          <div class="filters">
+            <label for="fund"><span data-t="fund">Fundo</span><select id="fund"></select></label>
+            <label for="period"><span data-t="period">Período</span><select id="period"></select></label>
+            <label for="currency"><span data-t="currency">Moeda</span><select id="currency"></select></label>
+            <button id="reset" class="pill secondary" type="button" data-t="reset">Reiniciar filtros</button>
+          </div>
+          <div class="work-grid">
+            <section class="slices" aria-labelledby="slices-title">
+              <h2 id="slices-title" data-t="slices">Recortes</h2>
+              <p id="count" class="muted" role="status"></p>
+              <div id="rows" class="rows"></div>
+            </section>
+            <section class="investigation" id="investigation" aria-labelledby="investigation-title" hidden>
+              <div class="documents">
+                <div class="ledger">
+                  <p id="scope" class="caption"></p>
+                  <h2 id="investigation-title" tabindex="-1" data-t="ledger">Composição do saldo</h2>
+                  <dl id="amounts"></dl>
+                  <p data-t="differenceFormula" class="formula">Diferença = saldo do extrato − saldo esperado.</p>
+                </div>
+                <section class="evidence" aria-labelledby="source-title">
+                  <h2 id="source-title" tabindex="-1" data-t="sources">Fontes do recorte</h2>
+                  <p class="muted" data-t="sourcesIntro">Abra o trecho de cada documento sintético. Chamadas pendentes aparecem como fonte e ficam fora do saldo esperado.</p>
+                  <div id="sources"></div>
+                </section>
+              </div>
+              <aside class="decision" aria-labelledby="decision-title">
+                <p class="caption" data-t="decision">Decisão humana</p>
+                <h2 id="decision-title"></h2>
+                <p id="decision-detail"></p>
+                <div class="actions">
+                  <a class="pill inverse" href="#source-title" data-t="seeSources">Ver fontes</a>
+                  <button id="download" class="pill inverse-outline" type="button" data-t="download">Baixar JSON</button>
+                </div>
+                <p id="export-status" class="export-status" role="status"></p>
+              </aside>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <span class="signature"><span class="stripe" aria-hidden="true"></span> Maria Beatriz Paschoal</span>
+    <span id="footer-mode"></span>
+  </footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>
