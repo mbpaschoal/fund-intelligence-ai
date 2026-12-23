@@ -9,7 +9,9 @@ const pt = {
   hero: "O saldo do fundo fecha",
   question: "?",
   intro: "Confira se o saldo final de um fundo bate com o saldo inicial, os aportes, as distribuições e os ajustes. Quando houver diferença, investigue os documentos antes de fechar o período.",
-  openDesk: "Abrir conciliação",
+  openLab: "Processar documentos",
+  localLab: "Laboratório local",
+  localLabDetail: "No navegador, edite e recalcule documentos sintéticos em texto. Execute a versão local com Streamlit para trabalhar também com PDF, imagem com OCR, planilhas, cadastro SQL, assistência local e exportação em Excel e PDF.",
   seeCases: "Ver exemplos",
   sampleStatement: "Extrato sintético",
   sampleExpected: "110,00",
@@ -28,16 +30,17 @@ const pt = {
   stepThree: "Decida o próximo passo",
   stepThreeText: "Confirme a origem ou encaminhe a diferença para revisão. Baixe o registro da conciliação.",
   about: "Método, privacidade e execução local",
-  pagesMode: "O GitHub Pages exibe um relatório pré-calculado. Para recalcular a amostra, execute o projeto localmente com Python e Streamlit.",
+  pagesMode: "A trilha de exemplos v1 usa um relatório pré-calculado no GitHub Pages. O laboratório v6 recalcula os documentos de texto neste navegador.",
   localMode: "O Streamlit recalculou o relatório abaixo com os exemplos locais.",
   privacy: "A demonstração usa dados sintéticos. Os filtros ficam na sessão aberta e a exportação gera um arquivo no seu dispositivo.",
   limits: "Os movimentos entram no cálculo pela data de liquidação, no mesmo fundo, período e moeda. A amostra usa campos estruturados. A pessoa responsável confere o documento e decide como tratar a diferença.",
   method: "Caso, testes e limites",
   credits: "Créditos",
   code: "Código e instalação",
-  pagesLabel: "GitHub Pages · Relatório pré-calculado",
+  pagesLabel: "GitHub Pages · Trilha pré-calculada",
   localLabel: "Streamlit local · Relatório recalculado",
   synthetic: "Dados sintéticos",
+  labLabel: "Recálculo no navegador · v6.0",
   work: "Conciliação",
   workIntro: "Compare saldos por fundo, período e moeda.",
   report: "Relatório de conciliação",
@@ -92,7 +95,9 @@ const en = {
   hero: "Does the fund balance tie out",
   question: "?",
   intro: "Check whether a fund’s closing balance ties out with its opening balance, capital calls, distributions and adjustments. When there is a difference, gather evidence before closing the period.",
-  openDesk: "Open reconciliation",
+  openLab: "Process documents",
+  localLab: "Local lab",
+  localLabDetail: "In the browser, edit and recalculate synthetic text documents. Run the local Streamlit edition to also work with PDFs, image OCR, spreadsheets, SQL records, local assistance, and Excel and PDF exports.",
   seeCases: "See examples",
   sampleStatement: "Synthetic statement",
   sampleExpected: "110.00",
@@ -111,16 +116,17 @@ const en = {
   stepThree: "Decide what to do",
   stepThreeText: "Verify the source or escalate the difference for review. Download the reconciliation record.",
   about: "Method, privacy and local setup",
-  pagesMode: "GitHub Pages displays a precomputed report. To recalculate the sample, run the project locally with Python and Streamlit.",
+  pagesMode: "The v1 example walkthrough uses a precomputed report on GitHub Pages. The v6 lab recalculates text documents in this browser.",
   localMode: "Streamlit recalculated the report below using the local examples.",
   privacy: "This demo uses synthetic data. Filters stay in the open session and export creates a file on your device.",
   limits: "The calculation uses settled movements within the same fund, period and currency. The sample uses structured fields. The reviewer checks the document and decides how to handle the difference.",
   method: "Case, tests and limits",
   credits: "Credits",
   code: "Code and setup",
-  pagesLabel: "GitHub Pages · Precomputed report",
+  pagesLabel: "GitHub Pages · Precomputed walkthrough",
   localLabel: "Local Streamlit · Recalculated report",
   synthetic: "Synthetic data",
+  labLabel: "Browser recalculation · v6.0",
   work: "Reconciliation",
   workIntro: "Compare balances by fund, period and currency.",
   report: "Reconciliation report",
@@ -246,10 +252,8 @@ function renderLanguage() {
   language.lang = locale === "pt-BR" ? "en" : "pt-BR";
   language.setAttribute("aria-label", locale === "pt-BR" ? "Switch to English" : "Mudar para português");
   byId("mode").textContent = translate(local ? "localMode" : "pagesMode");
-  const modeLabel = translate(local ? "localLabel" : "pagesLabel");
-  const version = report ? " · v" + report.version : "";
-  byId("work-mode").textContent = modeLabel + version;
-  byId("footer-mode").textContent = translate("synthetic") + " · " + modeLabel + version;
+  renderMode();
+  document.dispatchEvent(new Event("fund-language"));
   renderNotice();
   if (report) {
     scopes.forEach((key) => {
@@ -257,6 +261,14 @@ function renderLanguage() {
     });
     renderRows();
   }
+}
+
+function renderMode() {
+  const modeLabel = translate(local ? "localLabel" : "pagesLabel");
+  const version = report ? " · v" + report.version : "";
+  byId("work-mode").textContent = modeLabel + version;
+  const footerMode = view === "lab" ? translate("labLabel") : modeLabel + version;
+  byId("footer-mode").textContent = translate("synthetic") + " · " + footerMode;
 }
 
 function renderNotice() {
@@ -395,6 +407,8 @@ function showView(nextView) {
   view = nextView;
   byId("home").hidden = view !== "home";
   byId("work").hidden = view !== "work";
+  byId("lab").hidden = view !== "lab";
+  renderMode();
   document.querySelectorAll(".nav [data-view]").forEach((button) => {
     if (button.dataset.view === view) {
       button.setAttribute("aria-current", "page");
@@ -402,7 +416,7 @@ function showView(nextView) {
       button.removeAttribute("aria-current");
     }
   });
-  byId(view === "home" ? "hero-title" : "work-title").focus();
+  byId({ home: "hero-title", work: "work-title", lab: "lab-title" }[view])?.focus();
   if (view === "work") {
     if (report) {
       applyExample();

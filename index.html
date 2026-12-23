@@ -8,6 +8,7 @@
   <title>Fund Intelligence AI</title>
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./lab.css">
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Ir para o conteúdo</a>
@@ -32,7 +33,7 @@
             <h1 id="hero-title" tabindex="-1"><span data-t="hero">O saldo do fundo fecha</span><span class="accent" data-t="question">?</span></h1>
             <p class="intro" data-t="intro">Confira se o saldo final de um fundo bate com o saldo inicial, os aportes, as distribuições e os ajustes. Quando houver diferença, investigue os documentos antes de fechar o período.</p>
             <div class="actions">
-              <button class="pill primary" type="button" data-view="work"><span data-t="openDesk">Abrir conciliação</span><span aria-hidden="true">↗</span></button>
+              <button class="pill primary" type="button" data-view="lab"><span data-t="openLab">Processar documentos</span><span aria-hidden="true">↗</span></button>
               <a class="pill secondary" href="#examples"><span data-t="seeCases">Ver exemplos</span><span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -79,6 +80,10 @@
         <details class="about">
           <summary data-t="about">Método, privacidade e execução local</summary>
           <p id="mode"></p>
+          <details class="local-lab">
+            <summary data-t="localLab">Laboratório local</summary>
+            <p data-t="localLabDetail">No navegador, edite e recalcule documentos sintéticos em texto. Execute a versão local com Streamlit para trabalhar também com PDF, imagem com OCR, planilhas, cadastro SQL, assistência local e exportação em Excel e PDF.</p>
+          </details>
           <p data-t="privacy">A demonstração usa dados sintéticos. Os filtros ficam na sessão aberta e a exportação gera um arquivo no seu dispositivo.</p>
           <p data-t="limits">Os movimentos entram no cálculo pela data de liquidação, no mesmo fundo, período e moeda. A amostra usa campos estruturados. A pessoa responsável confere o documento e decide como tratar a diferença.</p>
           <div class="links">
@@ -89,6 +94,8 @@
         </details>
       </section>
     </div>
+
+    <div class="wrap lab" id="lab" hidden></div>
 
     <div class="wrap work" id="work" hidden>
       <section class="work-header" aria-labelledby="work-title">
@@ -152,5 +159,6 @@
     <span id="footer-mode"></span>
   </footer>
   <script src="./app.js" defer></script>
+  <script src="./lab.js" defer></script>
 </body>
 </html>
