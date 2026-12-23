@@ -1,8 +1,8 @@
-## [8.0 · Browser simulation / Simulação web](../BROWSER.md)
+## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
-Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+Your browser fetches the page and its assets from GitHub Pages. The host can log those requests. The two sample ledgers and any changes to the cost assumptions stay in the tab during the exercise. The JSON download includes the assumptions and decision. Check the file before sharing it.
 
-Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+O navegador carrega a página e seus arquivos pelo GitHub Pages. O provedor pode registrar esses acessos. Durante o exercício, os dois exemplos de fechamento e as alterações nas premissas de custo ficam na aba. O JSON inclui as premissas e a decisão. Confira o arquivo antes de compartilhá-lo.
 
 # Privacy and input limits · Privacidade e limites
 

@@ -1,8 +1,8 @@
-## [8.0 · Browser simulation / Simulação web](BROWSER.md)
+## [8.1 · Browser simulation / Simulação no navegador](BROWSER.md)
 
-Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+Use only fictional figures. Anyone using the page can switch roles. If the USD 50 receipt is missing, keep the close on hold until you can check it. Restarting clears the exercise from the page. Remove downloaded summaries separately.
 
-Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+Use apenas valores fictícios. Qualquer pessoa na página pode trocar de papel. Se faltar o comprovante de USD 50, mantenha o fechamento pendente até conferir a fonte. Reiniciar limpa o exercício na página. Exclua separadamente os resumos que baixou.
 
 # Security · Segurança · 6.0
 

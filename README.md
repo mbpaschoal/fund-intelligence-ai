@@ -1,10 +1,18 @@
-# Fund Intelligence AI · 8.0
+# Fund Intelligence AI · 8.1
 
-[Open the simulation](https://mbpaschoal.github.io/fund-intelligence-ai/v8/) · [Case, architecture and tests](BROWSER.md) · [Video](docs/v8-demo.webm) · [Changes](CHANGELOG.md) · [Credits](CREDITS.md) · [Português](README.pt-BR.md)
+[Open the browser simulation](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/) · [Case and architecture](BROWSER.md) · [Video](docs/v8.1-demo.webm) · [Changes](CHANGELOG.md) · [Credits](CREDITS.md) · [Português](README.pt-BR.md)
 
-Can a fund controller approve two quarters after a partial payment and a duplicate receipt? Recover the batch, check the evidence and decide whether to expand. Two synthetic scenarios run in your browser. No account, real payments or measured savings.
+A fund issued a USD 80 capital call. The investor paid in two installments, and a copy of the first receipt appeared in the next quarter. Can the controller approve the June close?
 
-![Recovering a payment and inspecting the duplicate · v8](docs/v8-review.png)
+Open the institutional case. Trace the USD 30 and USD 50 payments, compare rows 2 and 4, and check whether the June balance matches the USD 151 statement. The EUR balance stays separate. Once Treasury verifies both payments, you can approve the close and decide whether to expand the simulated pilot.
+
+No sign-in or installation is required. The exercise runs in memory so you can investigate a missing receipt without uploading documents. Reloading clears your progress.
+
+![Review of the duplicate receipt in the browser simulation](docs/v8.1-review.png)
+
+## 8.0 · Browser / Navegador
+
+[Preserved version · Versão preservada](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.0.0) · [Demo v8.0](https://mbpaschoal.github.io/fund-intelligence-ai/v8/)
 
 ## 7.0 · CLI
 

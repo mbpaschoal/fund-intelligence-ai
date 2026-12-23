@@ -1,10 +1,18 @@
-# Fund Intelligence AI · 8.0
+# Fund Intelligence AI · 8.1
 
-[Abrir simulação](https://mbpaschoal.github.io/fund-intelligence-ai/v8/) · [Caso, arquitetura e testes](BROWSER.md) · [Vídeo](docs/v8-demo.webm) · [Alterações](CHANGELOG.md) · [Créditos](CREDITS.md) · [English](README.md)
+[Abrir simulação no navegador](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/) · [Caso e arquitetura](BROWSER.md) · [Vídeo](docs/v8.1-demo.webm) · [Alterações](CHANGELOG.md) · [Créditos](CREDITS.md) · [English](README.md)
 
-O controller pode aprovar dois trimestres após um pagamento parcial e um comprovante duplicado? Recupere o lote, confira a evidência e decida se vale expandir. Dois cenários sintéticos rodam no navegador, sem cadastro, pagamentos reais ou economia comprovada.
+O fundo fez uma chamada de capital de USD 80. O investidor pagou em duas parcelas, mas uma cópia do primeiro comprovante apareceu no trimestre seguinte. O controller pode aprovar o fechamento de junho?
 
-![Recuperação da parcela e conferência da duplicata · v8](docs/v8-review.png)
+Abra o caso institucional. Acompanhe os pagamentos de USD 30 e USD 50, compare as linhas 2 e 4 e confira se o saldo de junho bate com os USD 151 do extrato. O saldo em euros fica separado. Depois da conferência pela Tesouraria, você pode aprovar o fechamento e decidir se vale ampliar o piloto simulado.
+
+A simulação dispensa cadastro e instalação. O exercício roda em memória para que você possa investigar a falta de um comprovante sem enviar documentos. Recarregar a página apaga o progresso.
+
+![Conferência do comprovante duplicado na simulação](docs/v8.1-review.png)
+
+## 8.0 · Browser / Navegador
+
+[Preserved version · Versão preservada](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.0.0) · [Demo v8.0](https://mbpaschoal.github.io/fund-intelligence-ai/v8/)
 
 ## 7.0 · CLI
 

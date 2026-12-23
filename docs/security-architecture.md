@@ -1,8 +1,8 @@
-## [8.0 · Browser simulation / Simulação web](../BROWSER.md)
+## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
-Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+The browser keeps the first payment in memory when you interrupt the batch. Restoring that checkpoint lets you inspect the second payment. Reloading the tab discards both. The [local v7 exercise](../PILOT.md) tests what happens when the receiving system saves a payment but its acknowledgement never arrives.
 
-Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+Ao interromper o lote, o navegador mantém a primeira parcela em memória. Restaurar esse ponto permite conferir a segunda parcela. Recarregar a aba descarta as duas. O [ensaio local v7](../PILOT.md) testa o que acontece quando o sistema de destino grava o pagamento, mas a confirmação não chega.
 
 # Architecture · Arquitetura · 6.0
 

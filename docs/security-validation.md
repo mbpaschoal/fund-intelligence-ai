@@ -1,8 +1,8 @@
-## [8.0 · Browser simulation / Simulação web](../BROWSER.md)
+## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
-Two bundled cases, bounded numeric fields, in-memory state and local JSON downloads. No real access control. Reset clears the exercise. Delete downloaded files separately. Tested in independent Chromium and WebKit contexts with networking disabled after load.
+Follow the [browser checks](../BROWSER.md) with two independent sessions. Withhold RC-502 in one tab. Verify that USD 50 stays outstanding and that the second tab still starts with a new case. Check that processing, downloading the JSON and resetting the exercise send no requests.
 
-Dois casos embutidos, campos numéricos limitados, estado em memória e JSON local. Papéis simulados sem controle real de acesso. Reiniciar limpa o exercício. Exclua arquivos baixados separadamente. Testes em contextos independentes Chromium e WebKit sem rede após a carga.
+Siga os [testes da simulação](../BROWSER.md) em duas sessões independentes. Omita RC-502 em uma aba. Confira se USD 50 ficam pendentes e se a outra aba continua na escolha do exemplo. Verifique se processar, baixar o JSON e reiniciar o exercício geram alguma requisição.
 
 # Reproduction · Verificação · 6.0
 
