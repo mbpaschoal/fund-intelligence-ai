@@ -1,4 +1,4 @@
-## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
+## [8.2 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
 Your browser fetches the page and its assets from GitHub Pages. The host can log those requests. The two sample ledgers and any changes to the cost assumptions stay in the tab during the exercise. The JSON download includes the assumptions and decision. Check the file before sharing it.
 

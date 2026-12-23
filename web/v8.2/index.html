@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fund Intelligence AI · 8.2</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./screen.css">
+<link rel="stylesheet" href="./value.css">
+<script defer src="./value.js"></script>
+<script defer src="./close.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to task">Ir para a tarefa</a>
+<header>
+<div class="bar wrap">
+<div class="brand"><img src="./mark.svg" width="46" height="36" alt="">Fund Intelligence AI</div>
+<span class="tag" data-en="Simulation">Simulação</span>
+<nav aria-label="Menu">
+<button id="home" data-en="Home">Início</button>
+<button id="work" data-en="Close">Fechamento</button>
+<button id="costs" data-en="Business case">Viabilidade</button>
+</nav>
+<div class="langs"><button id="pt" lang="pt-BR" aria-label="Português">PT</button><button id="en" lang="en" aria-label="English">EN</button></div>
+</div>
+</header>
+<main class="wrap" tabindex="-1" id="main">
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+<section id="intro">
+<div class="hero">
+<div class="introcopy">
+<p class="eyebrow" data-en="Fund reconciliation · Simulation">Conciliação de fundos · Simulação</p>
+<h1><span data-en="Does the balance match">O saldo confere</span><b>?</b></h1>
+<p class="lead" data-en="Fund operations teams match payments to receipts by currency before the controller approves the quarter-end close. Counting a payment twice overstates the balance. Seeing the source of each entry can reduce rework when a discrepancy comes up.">Operações confere pagamentos e comprovantes por moeda antes de o controller aprovar o fechamento trimestral. Contar um pagamento duas vezes infla o saldo. Ver a origem de cada lançamento pode reduzir o retrabalho ao investigar uma diferença.</p>
+<div class="scenario">
+<strong data-en="Fictional case · Aurora Fund">Caso fictício · Fundo Aurora</strong>
+<p data-en="The capital call is for USD 80. Process USD 30, interrupt the batch, then resume it to verify the remaining USD 50 and investigate a possible duplicate.">A chamada de capital é de USD 80. Processe USD 30 e interrompa o lote. Depois, retome a conferência dos USD 50 restantes e investigue a possível duplicata.</p>
+</div>
+<div id="starts" class="actions">
+<button id="start-bank" class="primary" data-en="Open institutional case">Abrir caso institucional</button>
+<button id="start-office" class="outline" data-en="Open family office case">Abrir caso de family office</button>
+</div>
+<button id="resume" class="primary" hidden data-en="Resume review">Retomar conferência</button>
+<button id="switch" hidden class="outline" data-en="Restart with another client">Reiniciar com outro cliente</button>
+<p class="note" id="home-note"></p>
+</div>
+<div class="illustration" aria-hidden="true">
+<img src="./fund-wave.svg" alt="">
+<div class="slip"><div class="spread"><strong>Aurora</strong><span>AU-C1</span></div>
+<div class="amount">USD 80</div>
+<div class="split"><div>30</div><div>50</div></div>
+<div class="spread"><span>AU-P1 · 19/03</span><span>AU-P2 · 07/04</span></div>
+<div class="tear"></div><div class="spread"><span data-en="Payments">Parcelas</span><strong>02</strong></div></div>
+</div>
+</div>
+<div class="guide">
+<h2 data-en="Who decides?">Quem decide?</h2>
+<p data-en="Operations recovers the batch and checks the spreadsheet. Treasury verifies both receipts. As controller, decide whether to approve the close. Then assess whether to expand, correct or stop the simulated pilot.">Operações recupera o lote e confere a planilha. A Tesouraria verifica os dois comprovantes. Como controller, decida se pode aprovar o fechamento. Depois avalie se deve ampliar, corrigir ou interromper o piloto simulado.</p>
+<details><summary data-en="How to use this simulation">Como usar a simulação</summary><p data-en="Choose a case and process USD 30. Pause the batch and restore it. Send the USD 50 payment. Compare the rows that share a receipt, exclude the duplicate and resend AU-P2. Switch to Treasury, then Controller. Use Business case to record the pilot decision.">Escolha um caso e processe USD 30. Interrompa o lote e restaure o ponto salvo. Envie a parcela de USD 50. Compare as linhas com o mesmo comprovante, exclua a cópia e reenvie AU-P2. Passe pela Tesouraria e pelo controller. Registre a decisão sobre o piloto em Viabilidade.</p></details>
+</div>
+</section>
+<section id="desk" hidden>
+<div class="toolbar">
+<div><p class="eyebrow" id="customer"></p><h1 id="title"></h1></div>
+<div class="tools">
+<label><span data-en="Simulated role">Papel simulado</span>
+<select id="role" autocomplete="off"><option value="ops" data-en="Operations">Operações</option><option value="treasury" data-en="Treasury">Tesouraria</option><option value="controller">Controller</option></select></label>
+<button id="reset" class="outline" data-en="Restart">Reiniciar</button></div>
+</div>
+<p class="note" data-en="Use the role selector to act as Operations, Treasury or Controller. Restart to choose a different case.">Use o seletor de papéis para atuar em Operações, Tesouraria ou como controller. Reinicie para escolher outro caso.</p>
+<div id="case">
+<div class="workgrid">
+<div>
+<section class="sheet">
+<div class="spread"><h2 data-en="Payment register">Registro de parcelas</h2><span class="mono">AU-C1</span></div>
+<p id="call"></p>
+<div class="split progress" aria-hidden="true"><div id="one">30</div><div id="two">50</div></div>
+<div class="spread numbers"><strong id="paid"></strong><span id="due"></span></div>
+<div id="lines"></div>
+<details id="source"><summary data-en="Inspect the source sheet">Conferir planilha de origem</summary>
+<div id="sheet-data"></div></details>
+<div class="control"><h3 data-en="Closing balances by currency">Fechamento por moeda</h3>
+<div id="balances"></div></div>
+</section>
+<details id="audit"><summary data-en="Activity log">Histórico de ações</summary><ol id="events"></ol></details>
+</div>
+<div>
+<section class="panel" id="step">
+<p class="kicker" id="stage"></p>
+<h2 id="next"></h2>
+<p id="explain"></p>
+<div id="actions"></div>
+<p id="review"></p>
+</section>
+<details id="options" open><summary data-en="Test a missing receipt">Testar comprovante ausente</summary>
+<label class="check"><input type="checkbox" id="missing" autocomplete="off"><span data-en="Withhold the USD 50 receipt">Omitir o comprovante da parcela de USD 50</span></label>
+<p class="note" data-en="Without RC-502, USD 50 remains unverified. The close and the option to expand the simulated pilot are blocked.">Sem RC-502, USD 50 seguem sem confirmação. O fechamento e a opção de ampliar o piloto simulado ficam bloqueados.</p></details>
+</div>
+</div>
+</div>
+<div id="business" hidden>
+<p class="lead" data-en="Test your assumptions for the next 12 months. Time savings and labor costs are estimates. This browser calculates the results as you edit.">Teste suas premissas para os próximos 12 meses. A economia de tempo e os custos de trabalho são estimativas. O navegador recalcula os resultados a cada alteração.</p>
+<section id="economy" class="economy"></section>
+<div class="panel decision">
+<h2 data-en="Controller’s decision on the pilot">Decisão do controller sobre o piloto</h2>
+<p id="gate" role="status"></p>
+<div class="actions"><button id="expand" data-en="Expand pilot">Ampliar piloto</button><button id="correct" data-en="Correct">Corrigir</button><button id="stop" data-en="Stop">Interromper</button></div>
+<p role="status" id="effect"></p>
+<button id="export" data-en="Download summary · JSON">Baixar resumo · JSON</button>
+<button class="quiet" id="back" data-en="Return to close">Voltar ao fechamento</button>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<p data-en="Use fictional data. Restarting or reloading clears your entries from this tab. Downloaded files stay on your device.">Use dados fictícios. Reiniciar ou recarregar limpa os dados desta aba. Os arquivos baixados ficam no dispositivo.</p>
+<p data-en="Receipts, recovery and roles are simulated in the browser. OCR, local models and SQLite recovery tests require a separate installation.">Comprovantes, recuperação e papéis são simulados no navegador. OCR, modelos locais e testes de recuperação do SQLite exigem instalação separada.</p>
+<div class="links">
+<a href="../" data-en="Historical lab · v6">Laboratório histórico · v6</a>
+<a href="../v8.1/" data-en="Previous simulation · v8.1">Simulação anterior · v8.1</a>
+<a href="../v8/" data-en="Simulation · v8.0">Simulação · v8.0</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.2-first-access" data-en="Code">Código</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8.2-first-access/BROWSER.md" data-en="Method and limits">Método e limites</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v7-pilot/PILOT.md" data-en="Local setup · v7">Instalação local · v7</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8.2-first-access/SECURITY.md" data-en="Privacy">Privacidade</a>
+<a href="https://github.com/mbpaschoal/fund-intelligence-ai/blob/v8.2-first-access/CREDITS.md" data-en="Credits">Créditos</a></div>
+<div class="spread"><strong>Maria Beatriz Paschoal</strong><span>Fund Intelligence AI · 8.2</span></div>
+</div><div class="stripe"></div></footer>
+</body></html>

@@ -1,8 +1,10 @@
-# Fund Intelligence AI 8.1 · Q2 close / Fechamento do 2º trimestre
+# Fund Intelligence AI 8.2 · Q2 close / Fechamento do 2º trimestre
 
-[Open simulation · Abrir simulação](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/) · [Silent video · Vídeo sem áudio](docs/v8.1-demo.webm) · [Start · Início](docs/v8.1-home.png) · [Review · Revisão](docs/v8.1-review.png) · [Mobile · Celular](docs/v8.1-mobile.png)
+[Open simulation · Abrir simulação](https://mbpaschoal.github.io/fund-intelligence-ai/v8.2/) · [Silent video · Vídeo sem áudio](docs/v8.2-demo.webm) · [Start · Início](docs/v8.2-home.png) · [Review · Revisão](docs/v8.2-review.png) · [Mobile · Celular](docs/v8.2-mobile.png)
 
 ## English · Case and video transcript
+
+Fund operations and controllers reconcile payments and balances by period and currency. Counting a payment twice can overstate the balance. Matching receipts to payments may reduce rework before sign-off.
 
 A fund issued a USD 80 capital call. The investor paid USD 30 in March and USD 50 in April. A batch interruption puts the second installment at risk of being missed. A copied receipt could also inflate the balance. The controller needs evidence for the Q2 close and a separate decision on the simulated pilot.
 
@@ -17,6 +19,8 @@ The video shows the institutional path through the missing receipt, recovery, du
 
 ## Português · Caso e alternativa textual ao vídeo
 
+Operações e controladoria conciliam pagamentos e saldos por período e moeda. Contar uma parcela duas vezes pode inflar o saldo. Comparar os comprovantes com os pagamentos pode reduzir o retrabalho antes da aprovação.
+
 Um fundo emitiu uma chamada de capital de USD 80. O investidor pagou USD 30 em março e USD 50 em abril. Uma interrupção do lote pode deixar a segunda parcela de fora. Uma cópia do comprovante também pode inflar o saldo. O controller precisa de evidências para fechar o segundo trimestre e decidir sobre o piloto simulado.
 
 1. Abra o caso institucional. Operações registra USD 30 e interrompe o lote. Restaure o ponto salvo em memória. O primeiro trimestre fecha em USD 112 após o pagamento, a distribuição e os ajustes (100 + 30 − 20 + 5 − 3). Restam USD 50.
@@ -30,9 +34,9 @@ O vídeo mostra o caso institucional, da falta do comprovante à recuperação, 
 
 ## Architecture and limits · Arquitetura e limites
 
-[close.js](web/v8.1/close.js) manages the batch and review. [value.js](web/v8.1/value.js) calculates the economic scenarios. We chose in-memory processing so you can inspect both receipts without uploading files. A download contains the synthetic decision as JSON. Reloading clears the exercise. The roles and checkpoint simulate review and recovery. They provide no authentication or durable recovery. Opening the site and following links generates normal web requests. Use fictional figures only. OCR, models, SQLite and process recovery require [local setup](README.md) and the [v7 rehearsal](PILOT.md).
+[close.js](web/v8.2/close.js) manages the batch and review. [value.js](web/v8.2/value.js) calculates the economic scenarios. We chose in-memory processing so you can inspect both receipts without uploading files. A download contains the synthetic decision as JSON. Reloading clears the exercise. The roles and checkpoint simulate review and recovery. They provide no authentication or durable recovery. Opening the site and following links generates normal web requests. Use fictional figures only. OCR, models, SQLite and process recovery require [local setup](README.md) and the [v7 rehearsal](PILOT.md).
 
-[close.js](web/v8.1/close.js) controla o lote e a revisão. [value.js](web/v8.1/value.js) calcula os cenários econômicos. Escolhemos o processamento em memória para permitir a conferência dos comprovantes sem enviar arquivos. A exportação gera um JSON local com a decisão fictícia. Recarregar limpa o exercício. Os papéis e o ponto salvo simulam revisão e recuperação. A demonstração não autentica pessoas nem recupera processos após perda do computador. Abrir a página e seguir links gera tráfego normal. Use dados fictícios. OCR, modelos, SQLite e recuperação de processos exigem [instalação local](README.pt-BR.md) e o [ensaio v7](PILOT.md).
+[close.js](web/v8.2/close.js) controla o lote e a revisão. [value.js](web/v8.2/value.js) calcula os cenários econômicos. Escolhemos o processamento em memória para permitir a conferência dos comprovantes sem enviar arquivos. A exportação gera um JSON local com a decisão fictícia. Recarregar limpa o exercício. Os papéis e o ponto salvo simulam revisão e recuperação. A demonstração não autentica pessoas nem recupera processos após perda do computador. Abrir a página e seguir links gera tráfego normal. Use dados fictícios. OCR, modelos, SQLite e recuperação de processos exigem [instalação local](README.pt-BR.md) e o [ensaio v7](PILOT.md).
 
 ## Economic assumptions · Premissas econômicas
 
@@ -51,11 +55,13 @@ python3 -m http.server 8788 --bind 127.0.0.1 --directory web
 ```
 
 ```sh
-node --test test-value8.1.cjs
-node qa-v8.1.cjs http://127.0.0.1:8788/v8.1/
-node qa-v8.1.cjs http://127.0.0.1:8788/v8.1/ --webkit
+node --test test-value8.2.cjs
+node qa-v8.2.cjs http://127.0.0.1:8788/v8.2/
+node qa-v8.2.cjs http://127.0.0.1:8788/v8.2/ --webkit
 ```
 
 Compare the successful close and missing-evidence case with [v7 operations](evaluation/pilot/ops.json) and [v7 economics](evaluation/pilot/value.json). The duplicate row and incomplete USD 101 close are additional browser scenarios. / Compare o fechamento e a falta de evidência com as [operações v7](evaluation/pilot/ops.json) e a [economia v7](evaluation/pilot/value.json). A linha duplicada e o saldo incompleto de USD 101 são cenários adicionais do navegador.
 
 [Previous browser version · Versão web anterior](https://mbpaschoal.github.io/fund-intelligence-ai/v8/) · [v8.0.0 code · Código](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.0.0)
+
+[Previous version 8.1.0 · Versão anterior](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.1.0) · [Demo v8.1](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/)

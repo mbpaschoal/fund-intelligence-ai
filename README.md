@@ -1,14 +1,16 @@
-# Fund Intelligence AI · 8.1
+# Fund Intelligence AI · 8.2
 
-[Open the browser simulation](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/) · [Case and architecture](BROWSER.md) · [Video](docs/v8.1-demo.webm) · [Changes](CHANGELOG.md) · [Credits](CREDITS.md) · [Português](README.pt-BR.md)
+[Open the browser simulation](https://mbpaschoal.github.io/fund-intelligence-ai/v8.2/) · [Case and architecture](BROWSER.md) · [Video](docs/v8.2-demo.webm) · [Changes](CHANGELOG.md) · [Credits](CREDITS.md) · [Português](README.pt-BR.md)
 
-A fund issued a USD 80 capital call. The investor paid in two installments, and a copy of the first receipt appeared in the next quarter. Can the controller approve the June close?
+Fund operations and controllers check payments and balances by period and currency. Counting an installment twice can overstate the balance. Matching receipts to payments may reduce rework before sign-off.
 
-Open the institutional case. Trace the USD 30 and USD 50 payments, compare rows 2 and 4, and check whether the June balance matches the USD 151 statement. The EUR balance stays separate. Once Treasury verifies both payments, you can approve the close and decide whether to expand the simulated pilot.
+Open a fictional case to trace a capital call in two installments. The controller decides whether to approve the close, then whether to expand the simulated pilot. The exercise runs in your browser without sign-in or installation. Reloading clears your progress.
 
-No sign-in or installation is required. The exercise runs in memory so you can investigate a missing receipt without uploading documents. Reloading clears your progress.
+![Review of the duplicate receipt in the browser simulation](docs/v8.2-review.png)
 
-![Review of the duplicate receipt in the browser simulation](docs/v8.1-review.png)
+## 8.1 · Browser / Navegador
+
+[Version 8.1.0 · Versão 8.1.0](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.1.0) · [Demo v8.1](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/)
 
 ## 8.0 · Browser / Navegador
 

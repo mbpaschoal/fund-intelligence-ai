@@ -59,3 +59,12 @@ Beatriz Paschoal set the scope and approved the Onda identity. Codex revised the
 Beatriz Paschoal definiu o escopo e aprovou a identidade Onda. O Codex revisou as instruções, implementou a simulação e executou os testes. As novas capturas e o vídeo sem áudio mostram dados fictícios do projeto. Os créditos de recursos e ferramentas da versão 8.0 continuam válidos.
 
 Writing references only, consulted 2026-12-23. No material reproduced or distributed. / Referências de redação consultadas em 23/12/2026, sem reprodução ou distribuição de material. [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) · [LA-BORA! gov](https://www.gov.br/servidor/pt-br/assuntos/laboragov/ferramentasdegestao/linguagem-simples/linguagem-simples/) · [Google](https://developers.google.com/style/translation) · [GOV.UK Design System](https://design-system.service.gov.uk/components/error-message/) · [W3C WAI](https://www.w3.org/WAI/media/av/transcripts/)
+
+## 8.2 · First visit / Primeiro acesso
+
+The introduction, screenshots and video use the project's own Onda design and fictional fund records. The credits for 8.0 and 8.1 also apply. / A introdução, as capturas e o vídeo usam a identidade Onda e os registros fictícios do projeto. Permanecem os créditos das versões 8.0 e 8.1.
+
+Conceptual references only, consulted 2026-12-23. No external text, component or image incorporated. / Referências conceituais consultadas em 23/12/2026. Sem incorporação de texto, componente ou imagem de terceiros.
+
+- [Inspect AI 0.3.298](https://github.com/UKGovernmentBEIS/inspect_ai/blob/0.3.298/README.md) · UK AI Security Institute · [MIT](https://github.com/UKGovernmentBEIS/inspect_ai/blob/0.3.298/LICENSE)
+- [Starting a service](https://design-system.service.gov.uk/patterns/start-using-a-service/) and [moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) · Government Digital Service · [GOV.UK terms](https://www.gov.uk/help/terms-conditions)

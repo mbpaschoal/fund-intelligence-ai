@@ -1,4 +1,4 @@
-## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
+## [8.2 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
 The browser keeps the first payment in memory when you interrupt the batch. Restoring that checkpoint lets you inspect the second payment. Reloading the tab discards both. The [local v7 exercise](../PILOT.md) tests what happens when the receiving system saves a payment but its acknowledgement never arrives.
 

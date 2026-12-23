@@ -1,14 +1,16 @@
-# Fund Intelligence AI · 8.1
+# Fund Intelligence AI · 8.2
 
-[Abrir simulação no navegador](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/) · [Caso e arquitetura](BROWSER.md) · [Vídeo](docs/v8.1-demo.webm) · [Alterações](CHANGELOG.md) · [Créditos](CREDITS.md) · [English](README.md)
+[Abrir simulação no navegador](https://mbpaschoal.github.io/fund-intelligence-ai/v8.2/) · [Caso e arquitetura](BROWSER.md) · [Vídeo](docs/v8.2-demo.webm) · [Alterações](CHANGELOG.md) · [Créditos](CREDITS.md) · [English](README.md)
 
-O fundo fez uma chamada de capital de USD 80. O investidor pagou em duas parcelas, mas uma cópia do primeiro comprovante apareceu no trimestre seguinte. O controller pode aprovar o fechamento de junho?
+Equipes de operações e controladoria conferem pagamentos e saldos de fundos por período e moeda. Se uma parcela entrar duas vezes, o saldo pode ficar inflado. Comparar o comprovante com o pagamento pode reduzir o retrabalho antes da aprovação.
 
-Abra o caso institucional. Acompanhe os pagamentos de USD 30 e USD 50, compare as linhas 2 e 4 e confira se o saldo de junho bate com os USD 151 do extrato. O saldo em euros fica separado. Depois da conferência pela Tesouraria, você pode aprovar o fechamento e decidir se vale ampliar o piloto simulado.
+Abra um caso fictício e acompanhe uma chamada de capital em duas parcelas. O controller decide se aprova o fechamento e, depois, se vale ampliar o piloto simulado. O exercício roda no navegador, sem cadastro ou instalação. Recarregar a página apaga o progresso.
 
-A simulação dispensa cadastro e instalação. O exercício roda em memória para que você possa investigar a falta de um comprovante sem enviar documentos. Recarregar a página apaga o progresso.
+![Conferência do comprovante duplicado na simulação](docs/v8.2-review.png)
 
-![Conferência do comprovante duplicado na simulação](docs/v8.1-review.png)
+## 8.1 · Browser / Navegador
+
+[Version 8.1.0 · Versão 8.1.0](https://github.com/mbpaschoal/fund-intelligence-ai/tree/v8.1.0) · [Demo v8.1](https://mbpaschoal.github.io/fund-intelligence-ai/v8.1/)
 
 ## 8.0 · Browser / Navegador
 

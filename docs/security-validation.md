@@ -1,4 +1,4 @@
-## [8.1 · Browser simulation / Simulação no navegador](../BROWSER.md)
+## [8.2 · Browser simulation / Simulação no navegador](../BROWSER.md)
 
 Follow the [browser checks](../BROWSER.md) with two independent sessions. Withhold RC-502 in one tab. Verify that USD 50 stays outstanding and that the second tab still starts with a new case. Check that processing, downloading the JSON and resetting the exercise send no requests.
 

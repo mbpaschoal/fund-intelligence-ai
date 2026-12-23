@@ -1,4 +1,4 @@
-## [8.1 · Browser simulation / Simulação no navegador](BROWSER.md)
+## [8.2 · Browser simulation / Simulação no navegador](BROWSER.md)
 
 Use only fictional figures. Anyone using the page can switch roles. If the USD 50 receipt is missing, keep the close on hold until you can check it. Restarting clears the exercise from the page. Remove downloaded summaries separately.
 
