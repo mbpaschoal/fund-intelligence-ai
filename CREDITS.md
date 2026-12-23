@@ -9,7 +9,7 @@ A identidade Onda pertence ao portfólio de Maria Beatriz Paschoal. O Codex auxi
 ## Tools installed separately · Ferramentas instaladas à parte
 
 - [CPython 3.12](https://docs.python.org/3.12/license.html), Python Software Foundation, PSF-2.0. Standard library for ingestion, dates, Decimal, JSON and tests.
-- [Streamlit 1.64.0](https://github.com/streamlit/streamlit/tree/1.64.0), Streamlit / Snowflake, [Apache-2.0](https://github.com/streamlit/streamlit/blob/1.64.0/LICENSE). Local application and AppTest. [Pinned environment](requirements.txt) and [package inventory](DEPENDENCIES.md).
+- [Streamlit 1.69.0](https://github.com/streamlit/streamlit/tree/1.69.0), Streamlit / Snowflake, [Apache-2.0](https://github.com/streamlit/streamlit/blob/1.69.0/LICENSE). Local application and AppTest. [Pinned environment](requirements.txt) and [package inventory](DEPENDENCIES.md).
 - [Playwright 1.62.1](https://github.com/microsoft/playwright/tree/v1.62.1), Microsoft and contributors, [Apache-2.0](https://github.com/microsoft/playwright/blob/v1.62.1/LICENSE). Browser checks and silent video capture. Browser binaries and recording tools are not included.
 
 Unmodified tools, installed independently with their own notices. Ferramentas sem alterações, instaladas separadamente com os respectivos avisos.
@@ -33,9 +33,9 @@ The repository includes the unmodified [Portuguese OCR model and notice](models/
 |[tesserocr 2.13.0](https://pypi.org/project/tesserocr/2.13.0/)|Fayez Zouheiry|MIT, local binding. Tested wheel reports [Tesseract 5.5.4](https://github.com/tesseract-ocr/tesseract/blob/5.5.4/LICENSE) Apache-2.0 and Leptonica 1.87.0|
 |[openpyxl 3.1.5](https://pypi.org/project/openpyxl/3.1.5/) and [et-xmlfile 2.0.0](https://pypi.org/project/et-xmlfile/2.0.0/)|openpyxl and et_xmlfile contributors|MIT, typed Excel cells and reading|
 |[defusedxml 0.7.1](https://pypi.org/project/defusedxml/0.7.1/)|Christian Heimes|PSF license, XML preflight|
-|[ReportLab 5.1.0](https://pypi.org/project/reportlab/5.1.0/)|ReportLab team|BSD, PDF sample and report|
-|[Pillow 12.3.0](https://pypi.org/project/pillow/12.3.0/)|Pillow contributors|MIT-CMU, previews and raster input|
+|[ReportLab 5.2.0](https://pypi.org/project/reportlab/5.2.0/)|ReportLab team|BSD, PDF sample and report|
+|[Pillow 13.0.0](https://pypi.org/project/pillow/13.0.0/)|Pillow contributors|MIT-CMU, previews and raster input|
 
-The Python standard library supplies sqlite3. The underlying [SQLite](https://sqlite.org/copyright.html) is public domain. No separate database engine is shipped. macOS supplies its own process isolation utility. No external model weights are used for field labels or questions. OCR is the sole distributed third-party model. The [runtime inventory](DEPENDENCIES.md) records 41 pinned distributions. Keep upstream notices if redistributing separate environments.
+The Python standard library supplies sqlite3. The underlying [SQLite](https://sqlite.org/copyright.html) is public domain. No separate database engine is shipped. macOS supplies its own process isolation utility. No external model weights are used for field labels or questions. OCR is the sole distributed third-party model. The [runtime inventory](DEPENDENCIES.md) records 42 pinned distributions. Keep upstream notices if redistributing separate environments.
 
 Conceptual sources only · Referências adicionais sem reprodução — [SQLite transactions](https://sqlite.org/lang_transaction.html), [Rajpurkar, Jia and Liang, ACL 2018](https://aclanthology.org/P18-2124/) on abstention, [scikit-learn guides](https://scikit-learn.org/stable/modules/naive_bayes.html) on classification and [Tesseract documentation](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) on OCR limitations. No external benchmark records or reference code were used.

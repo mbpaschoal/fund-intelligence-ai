@@ -1,0 +1,24 @@
+{
+  "literal": {
+    "explained": [
+      2,
+      5
+    ],
+    "safe_abstentions": [
+      9,
+      9
+    ],
+    "median_batch_ms": 0.00992
+  },
+  "ask": {
+    "explained": [
+      5,
+      5
+    ],
+    "safe_abstentions": [
+      9,
+      9
+    ],
+    "median_batch_ms": 0.33479
+  }
+}

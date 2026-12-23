@@ -81,3 +81,32 @@ class Workbench(TestCase):
         self.assertEqual(decisions[0]['state'],'escalated')
         targets = list(db.execute("SELECT target FROM events WHERE action='decision'"))
         self.assertEqual([r[0] for r in targets],[decisions[0]['scope']])
+
+    def test_duplicate_correction_survives_new_session(self):
+        from ledger import reconcile, synthetic
+        batch = synthetic()
+        payment = next(r for r in batch if r['id'] == 'AU-P1')
+        copy = dict(payment, id='COPY', source='second-sheet')
+        db = repo.connect(self.path)
+        repo.add_batch(db, batch+[copy], repo.revision(db))
+        db.close()
+        page = self.page
+        page.radio[1].set_value(2).run()
+        page.selectbox[0].set_value('COPY').run()
+        self.assertTrue(page.checkbox[0].value)
+        page.checkbox[0].uncheck().run()
+        next(x for x in page.button if x.label=='Salvar e recalcular').click().run()
+        self.assertFalse(page.exception or page.error)
+        fresh = AppTest.from_file(str(Path(__file__).with_name('app.py'))).run()
+        fresh.toggle[0].set_value(True).run()
+        fresh.radio[1].set_value(2).run()
+        fresh.selectbox[0].set_value('COPY').run()
+        self.assertFalse(fresh.checkbox[0].value)
+        db = repo.connect(self.path)
+        self.addCleanup(db.close)
+        actual = reconcile(repo.records(db))
+        self.assertEqual(actual, reconcile(batch))
+        self.assertEqual([(r['expected'], r['outstanding']) for r in actual
+                          if r['fund']=='Aurora' and r['currency']=='USD'],
+                         [('112.00','50.00'), ('151.00','0.00')])
+        self.assertEqual(db.execute("SELECT count(*) FROM events WHERE action='amend' AND target='COPY'").fetchone()[0], 1)

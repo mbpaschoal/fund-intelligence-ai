@@ -367,6 +367,8 @@ def _deny_network_linux():
 def _worker(extension):
     import resource
 
+    # No image expressions in this dedicated document process.
+    sys.modules["PIL.ImageMath"] = None
     resource.setrlimit(resource.RLIMIT_CPU, (12, 13))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     if sys.platform.startswith("linux"):
